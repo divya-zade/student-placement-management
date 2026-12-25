@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Company Registration | Placement Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #101c3d, #244b91, #5278bd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.container {
+    width: 850px;
+    max-width: 100%;
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+h1 {
+    color: #172c5a;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.section-title {
+    color: #244b91;
+    font-size: 17px;
+    margin: 25px 0 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e1e6ef;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 7px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d6dce8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, textarea:focus {
+    border-color: #3267bd;
+    box-shadow: 0 0 0 3px rgba(50,103,189,0.10);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+    color: #3267bd;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    margin-top: 28px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #244b91, #477bd0);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button[type="submit"]:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+#message {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #777;
+}
+
+.login-link a {
+    color: #3267bd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 25px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Register Your Company 🏢</h1>
+
+    <p class="subtitle">
+        Join our Placement Portal and connect with talented students.
+    </p>
+
+    <form id="companyForm">
+
+        <h3 class="section-title">Account Details</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Contact Person Name *</label>
+                <input type="text" id="name"
+                       placeholder="Enter contact person name"
+                       maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+                <label>Company Email *</label>
+                <input type="email" id="email"
+                       placeholder="Enter company email"
+                       maxlength="150" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Password *</label>
+
+                <div class="password-box">
+                    <input type="password" id="password"
+                           placeholder="Minimum 8 characters"
+                           minlength="8" maxlength="72" required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            id="togglePassword">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <h3 class="section-title">Company Information</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Company Name *</label>
+                <input type="text" id="companyName"
+                       placeholder="Enter company name"
+                       maxlength="150" required>
+            </div>
+
+            <div class="form-group">
+                <label>Website</label>
+                <input type="url" id="website"
+                       placeholder="https://example.com"
+                       maxlength="255">
+            </div>
+
+            <div class="form-group">
+                <label>Industry *</label>
+                <input type="text" id="industry"
+                       placeholder="e.g. Information Technology"
+                       maxlength="150" required>
+            </div>
+
+            <div class="form-group">
+                <label>Location *</label>
+                <input type="text" id="location"
+                       placeholder="e.g. Pune, Maharashtra"
+                       maxlength="150" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Company Description *</label>
+                <textarea id="description"
+                          placeholder="Tell us about your company..."
+                          maxlength="255" required></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit" id="registerButton">
+            Register Company →
+        </button>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <div class="login-link">
+        Already registered?
+        <a href="login.html">Back to Login</a>
+    </div>
+
+</div>
+
+<script>
+
+const companyForm = document.getElementById("companyForm");
+const message = document.getElementById("message");
+const registerButton = document.getElementById("registerButton");
+
+document.getElementById("togglePassword")
+.addEventListener("click", function() {
+
+    const password = document.getElementById("password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        this.innerText = "Hide";
+    } else {
+        password.type = "password";
+        this.innerText = "Show";
+    }
+});
+
+companyForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const companyData = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value,
+        companyName: document.getElementById("companyName").value.trim(),
+        website: document.getElementById("website").value.trim(),
+        industry: document.getElementById("industry").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        description: document.getElementById("description").value.trim()
+    };
+
+    message.style.color = "#244b91";
+    message.innerText = "Registering your company...";
+
+    registerButton.disabled = true;
+    registerButton.innerText = "Please wait...";
+
+    try {
+
+        const response = await fetch("/api/company/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(companyData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+
+            message.style.color = "green";
+            message.innerText = result.message;
+
+            companyForm.reset();
+
+            document.getElementById("password").type = "password";
+            document.getElementById("togglePassword").innerText = "Show";
+
+        } else {
+
+            message.style.color = "red";
+            message.innerText = result.message ||
+                "Registration failed. Please check your details.";
+
+        }
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.innerText =
+            "Unable to connect to the server. Please try again.";
+
+    } finally {
+
+        registerButton.disabled = false;
+        registerButton.innerText = "Register Company →";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

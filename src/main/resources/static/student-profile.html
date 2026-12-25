@@ -1,0 +1,1826 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | Placement Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f6fb;
+    color: #263248;
+}
+
+.sidebar {
+    position: fixed;
+    width: 245px;
+    height: 100vh;
+    background: #172554;
+    color: white;
+    padding: 28px 18px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: #dbeafe;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 30px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+}
+
+.avatar {
+    background: #dbeafe;
+    color: #1d4ed8;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.profile-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    max-width: 900px;
+}
+
+.profile-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.profile-heading h3 {
+    font-size: 19px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #526078;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.field input:disabled {
+    background: #f7f8fa;
+    color: #596579;
+}
+
+.field input:focus {
+    border-color: #2563eb;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.save-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.cancel-btn {
+    background: #e5e7eb;
+    color: #263248;
+}
+.avatar {
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.photo-card {
+    margin-top: 25px;
+}
+
+#photoMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+#message {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        font-size: 12px;
+    }
+
+    .sidebar a {
+        font-size: 11px;
+        padding: 10px 5px;
+        text-align: center;
+    }
+
+    .main {
+        margin-left: 75px;
+        padding: 20px 15px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+}
+.resume-card {
+    margin-top: 25px;
+}
+
+.resume-card input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.file-hint {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 10px;
+}
+
+#resumeMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+/* Education Section */
+
+.education-card {
+    margin-top: 25px;
+}
+
+.education-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.education-form select,
+.education-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.education-form select:focus,
+.education-form input:focus {
+    border-color: #2563eb;
+}
+
+.education-list {
+    margin-top: 25px;
+}
+
+.education-item {
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-top: 14px;
+    background: #f8fafc;
+}
+
+.education-item h4 {
+    margin-bottom: 8px;
+    color: #1e3a8a;
+}
+
+.education-item p {
+    font-size: 14px;
+    color: #526078;
+    margin-top: 6px;
+}
+
+.delete-education-btn {
+    margin-top: 12px;
+    background: #dc2626;
+    color: white;
+}
+
+#educationMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media(max-width: 750px) {
+    .education-form {
+        grid-template-columns: 1fr;
+    }
+}
+/* ================= SKILLS SECTION ================= */
+
+.skills-card {
+    margin-top: 25px;
+}
+
+.skills-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.skills-form input,
+.skills-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.skills-form input:focus,
+.skills-form select:focus {
+    border-color: #2563eb;
+}
+
+.skills-list {
+    margin-top: 25px;
+}
+
+.skill-item {
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-top: 12px;
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.skill-item h4 {
+    color: #1e3a8a;
+    margin-bottom: 6px;
+}
+
+.skill-item p {
+    font-size: 14px;
+    color: #526078;
+}
+
+.delete-skill-btn {
+    background: #dc2626;
+    color: white;
+}
+
+#skillMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media(max-width: 750px) {
+    .skills-form {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+/* ================= PROJECTS SECTION ================= */
+
+.projects-card {
+    margin-top: 25px;
+}
+
+.projects-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.projects-form input,
+.projects-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+}
+
+.projects-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.projects-form input:focus,
+.projects-form textarea:focus {
+    border-color: #2563eb;
+}
+
+.project-item {
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-top: 14px;
+    background: #f8fafc;
+}
+
+.project-item h4 {
+    color: #1e3a8a;
+    margin-bottom: 8px;
+}
+
+.project-item p {
+    font-size: 14px;
+    color: #526078;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+.delete-project-btn {
+    margin-top: 12px;
+    background: #dc2626;
+    color: white;
+}
+
+#projectMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media(max-width: 750px) {
+    .projects-form {
+        grid-template-columns: 1fr;
+    }
+}
+/* ================= PROFILE COMPLETION ================= */
+.completion-card {
+    margin-bottom: 25px;
+}
+
+.completion-progress {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 16px 0 12px;
+}
+
+#completionProgressBar {
+    width: 0%;
+    height: 100%;
+    background: #2563eb;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#completionMessage {
+    color: #526078;
+    font-size: 14px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Placement Portal</div>
+
+    <a href="student-dashboard.html">🏠 Dashboard</a>
+    <a href="find-jobs.html">💼 Find Jobs</a>
+    <a href="my-applications.html">📄 My Applications</a>
+    <a href="student-profile.html" class="active">👤 My Profile</a>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <h2>My Profile</h2>
+        <div class="avatar" id="avatar">DZ</div>
+    </header>
+    <!-- PROFILE COMPLETION -->
+
+<section class="profile-card completion-card">
+
+    <div class="profile-heading">
+        <h3>Profile Completion</h3>
+        <h3 id="completionPercentage">0%</h3>
+    </div>
+
+    <div class="completion-progress">
+        <div id="completionProgressBar"></div>
+    </div>
+
+    <p id="completionMessage">
+        Complete your profile to improve your placement opportunities.
+    </p>
+
+</section>
+	    <!-- Personal & Academic Details -->
+	
+    <section class="profile-card">
+
+        <div class="profile-heading">
+            <h3>Personal & Academic Details</h3>
+        </div>
+
+        <div class="profile-grid">
+
+            <div class="field">
+                <label>Full Name</label>
+                <input type="text" id="name" disabled>
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" id="email" disabled>
+            </div>
+
+            <div class="field">
+                <label>Enrollment Number</label>
+                <input type="text" id="enrollmentNumber" disabled>
+            </div>
+
+            <div class="field">
+                <label>Phone Number</label>
+                <input type="text" id="phone" disabled>
+            </div>
+
+            <div class="field">
+                <label>Department</label>
+                <input type="text" id="department" disabled>
+            </div>
+
+            <div class="field">
+                <label>Passing Year</label>
+                <input type="number" id="passingYear" disabled>
+            </div>
+
+            <div class="field">
+                <label>CGPA</label>
+                <input type="number" id="cgpa" step="0.01" disabled>
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <button class="edit-btn" id="editBtn" onclick="enableEdit()">
+                Edit Profile
+            </button>
+
+            <button class="save-btn" id="saveBtn"
+                    onclick="saveProfile()" hidden>
+                Save Changes
+            </button>
+
+            <button class="cancel-btn" id="cancelBtn"
+                    onclick="cancelEdit()" hidden>
+                Cancel
+            </button>
+        </div>
+
+        <p id="message"></p>
+
+    </section>
+    <section class="profile-card resume-card">
+
+    <div class="profile-heading">
+        <h3>📄 Resume Upload</h3>
+    </div>
+
+    <div class="field">
+        <label for="resumeFile">Select Resume (PDF)</label>
+
+        <input type="file"
+               id="resumeFile"
+               accept=".pdf,application/pdf">
+    </div>
+
+    <p class="file-hint">
+        Only PDF files allowed. Maximum size: 5 MB.
+    </p>
+
+    <div class="actions">
+        <button class="edit-btn"
+                id="uploadResumeBtn"
+                onclick="uploadResume()">
+            Upload Resume
+        </button>
+    </div>
+
+    <p id="resumeMessage"></p>
+    <div id="uploadedResume" style="display: none; margin-top: 20px;">
+
+    <h4>📄 Uploaded Resume</h4>
+
+    <p id="uploadedFileName"
+       style="margin-top: 10px; font-weight: 600;">
+    </p>
+
+    <p id="uploadedTime" class="file-hint"></p>
+    <div class="actions">
+
+    <button class="edit-btn" onclick="viewResume()">
+        View Resume
+    </button>
+
+    <button class="save-btn" onclick="downloadResume()">
+        Download Resume
+    </button>
+
+</div>
+
+</div>
+
+</section>
+<section class="profile-card photo-card">
+
+    <div class="profile-heading">
+        <h3>📷 Profile Photo</h3>
+    </div>
+
+    <div class="field">
+        <label for="photoFile">Select Profile Photo</label>
+
+        <input type="file"
+               id="photoFile"
+               accept="image/png,image/jpeg">
+    </div>
+
+    <p class="file-hint">
+        JPG, JPEG or PNG only. Maximum size: 5 MB.
+    </p>
+
+    <div class="actions">
+        <button class="edit-btn"
+                id="uploadPhotoBtn"
+                onclick="uploadPhoto()">
+            Upload Photo
+        </button>
+    </div>
+
+    <p id="photoMessage"></p>
+
+</section>
+<!-- Education Details Section -->
+
+<section class="profile-card education-card">
+
+    <div class="profile-heading">
+        <h3>🎓 Education Details</h3>
+    </div>
+
+    <div class="education-form">
+
+        <div class="field">
+            <label for="qualification">Qualification</label>
+
+            <select id="qualification">
+                <option value="">Select Qualification</option>
+                <option value="10th">10th</option>
+                <option value="12th">12th</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Graduation">Graduation</option>
+                <option value="Post Graduation">Post Graduation</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="instituteName">Institute Name</label>
+
+            <input type="text"
+                   id="instituteName"
+                   placeholder="Enter institute name">
+        </div>
+
+        <div class="field">
+            <label for="educationPassingYear">Passing Year</label>
+
+            <input type="number"
+                   id="educationPassingYear"
+                   placeholder="Enter passing year">
+        </div>
+
+        <div class="field">
+            <label for="percentage">Percentage</label>
+
+            <input type="number"
+                   id="percentage"
+                   placeholder="Enter percentage"
+                   min="0"
+                   max="100"
+                   step="0.01">
+        </div>
+
+    </div>
+
+    <div class="actions">
+
+        <button class="edit-btn"
+                id="addEducationBtn"
+                onclick="addEducation()">
+            Add Education
+        </button>
+
+    </div>
+
+    <p id="educationMessage"></p>
+
+    <div class="education-list">
+
+        <h3>Saved Education Records</h3>
+
+        <div id="educationList">
+            Loading education details...
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= SKILLS SECTION ================= -->
+
+<section class="profile-card skills-card">
+
+    <div class="profile-heading">
+        <h3>💡 Skills & Technical Expertise</h3>
+    </div>
+
+    <div class="skills-form">
+
+        <div class="field">
+            <label for="skillName">Skill Name</label>
+            <input
+                type="text"
+                id="skillName"
+                placeholder="Example: Java, MySQL, HTML">
+        </div>
+
+        <div class="field">
+            <label for="proficiencyLevel">Proficiency Level</label>
+            <select id="proficiencyLevel">
+                <option value="">Select Proficiency</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+                <option value="Expert">Expert</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="actions">
+        <button class="edit-btn" onclick="addSkill()">
+            Add Skill
+        </button>
+    </div>
+
+    <p id="skillMessage"></p>
+
+    <div class="skills-list">
+        <h3>My Technical Skills</h3>
+        <div id="skillsList">Loading skills...</div>
+    </div>
+
+</section>
+<!-- ================= PROJECTS SECTION ================= -->
+
+<section class="profile-card projects-card">
+
+    <div class="profile-heading">
+        <h3>🚀 My Projects</h3>
+    </div>
+
+    <div class="projects-form">
+
+        <div class="field">
+            <label for="projectTitle">Project Title</label>
+            <input type="text" id="projectTitle"
+                   placeholder="Enter project title">
+        </div>
+
+        <div class="field">
+            <label for="technologiesUsed">Technologies Used</label>
+            <input type="text" id="technologiesUsed"
+                   placeholder="Example: Java, MySQL, HTML, CSS">
+        </div>
+
+        <div class="field">
+            <label for="projectUrl">Project URL</label>
+            <input type="url" id="projectUrl"
+                   placeholder="Enter GitHub or project URL">
+        </div>
+
+        <div class="field">
+            <label for="projectDescription">Project Description</label>
+            <textarea id="projectDescription"
+                      placeholder="Describe your project"></textarea>
+        </div>
+
+    </div>
+
+    <div class="actions">
+        <button class="edit-btn" onclick="addProject()">
+            Add Project
+        </button>
+    </div>
+
+    <p id="projectMessage"></p>
+
+    <div class="skills-list">
+        <h3>Saved Projects</h3>
+        <div id="projectsList">Loading projects...</div>
+    </div>
+
+</section>
+</main>
+
+<script>
+
+const studentId = localStorage.getItem("studentId");
+
+const fields = [
+    "name",
+    "email",
+    "enrollmentNumber",
+    "phone",
+    "department",
+    "passingYear",
+    "cgpa"
+];
+
+let originalProfile = {};
+
+async function loadProfile() {
+
+    const message = document.getElementById("message");
+
+    if (!studentId) {
+        message.textContent = "Please log in again to view your profile.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/student/profile/${studentId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load profile.");
+        }
+
+        const profile = await response.json();
+
+        originalProfile = {...profile};
+
+        fields.forEach(field => {
+            document.getElementById(field).value =
+                profile[field] ?? "";
+        });
+
+        document.getElementById("avatar").textContent =
+            profile.name
+                ? profile.name.substring(0, 1).toUpperCase()
+                : "S";
+
+    } catch (error) {
+
+        message.textContent =
+            "Unable to load profile. Please refresh the page.";
+
+        console.error(error);
+    }
+}
+
+function enableEdit() {
+
+    ["name", "phone", "department",
+     "passingYear", "cgpa"].forEach(field => {
+        document.getElementById(field).disabled = false;
+    });
+
+    document.getElementById("editBtn").hidden = true;
+    document.getElementById("saveBtn").hidden = false;
+    document.getElementById("cancelBtn").hidden = false;
+
+    document.getElementById("message").textContent = "";
+}
+
+function cancelEdit() {
+
+    fields.forEach(field => {
+        document.getElementById(field).value =
+            originalProfile[field] ?? "";
+
+        document.getElementById(field).disabled = true;
+    });
+
+    document.getElementById("editBtn").hidden = false;
+    document.getElementById("saveBtn").hidden = true;
+    document.getElementById("cancelBtn").hidden = true;
+    calculateProfileCompletion();
+
+    document.getElementById("message").textContent = "";
+}
+
+async function saveProfile() {
+
+    const message = document.getElementById("message");
+
+    const updatedProfile = {
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        department: document.getElementById("department").value.trim(),
+        passingYear: Number(document.getElementById("passingYear").value),
+        cgpa: Number(document.getElementById("cgpa").value)
+    };
+
+    if (!updatedProfile.name) {
+        message.textContent = "Name cannot be empty.";
+        return;
+    }
+
+    if (!updatedProfile.phone ||
+        !updatedProfile.department ||
+        !updatedProfile.passingYear ||
+        !Number.isFinite(updatedProfile.cgpa) ||
+        updatedProfile.cgpa < 0 ||
+        updatedProfile.cgpa > 10) {
+
+        message.textContent = "Please enter valid profile details.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/student/profile/${studentId}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(updatedProfile)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Profile update failed.");
+        }
+
+        message.textContent = "Profile updated successfully!";
+        message.style.color = "green";
+
+        document.getElementById("avatar").textContent =
+            updatedProfile.name.substring(0, 1).toUpperCase();
+
+        originalProfile = {...result.profile};
+
+        fields.forEach(field => {
+            document.getElementById(field).value =
+                originalProfile[field] ?? "";
+
+            document.getElementById(field).disabled = true;
+        });
+
+        document.getElementById("editBtn").hidden = false;
+        document.getElementById("saveBtn").hidden = true;
+        document.getElementById("cancelBtn").hidden = true;
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        message.style.color = "red";
+    }
+}
+async function uploadResume() {
+
+    const fileInput = document.getElementById("resumeFile");
+    const message = document.getElementById("resumeMessage");
+    const button = document.getElementById("uploadResumeBtn");
+
+    const file = fileInput.files[0];
+
+    message.style.color = "red";
+
+    if (!file) {
+        message.textContent = "Please select a resume.";
+        return;
+    }
+
+    if (!file.name.toLowerCase().endsWith(".pdf")) {
+        message.textContent = "Only PDF files are allowed.";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        message.textContent = "File size must not exceed 5 MB.";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    button.disabled = true;
+    button.textContent = "Uploading...";
+
+    try {
+
+        const response = await fetch(
+            `/api/student/profile/${studentId}/resume`,
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.ok) {
+
+            message.style.color = "green";
+            message.textContent = "Resume uploaded successfully!";
+
+            fileInput.value = "";
+
+            await loadResume();
+            calculateProfileCompletion();
+        } else {
+
+            message.style.color = "red";
+            message.textContent =
+                data.message || "Resume upload failed.";
+        }
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent = "Something went wrong. Please try again.";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Upload Resume";
+    }
+}
+async function loadResume() {
+
+    if (!studentId) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/student/profile/${studentId}/resume`
+        );
+
+        if (!response.ok) {
+            return;
+        }
+
+        const resume = await response.json();
+
+        document.getElementById("uploadedFileName")
+            .textContent = resume.fileName;
+
+        document.getElementById("uploadedTime")
+            .textContent = "Uploaded at: " +
+                new Date(resume.uploadedAt).toLocaleString();
+
+        document.getElementById("uploadedResume")
+            .style.display = "block";
+
+    } catch (error) {
+
+        console.error("Unable to load resume:", error);
+    }
+}
+function viewResume() {
+
+    if (!studentId) {
+        alert("Please login again.");
+        return;
+    }
+
+    window.open(
+        `/api/student/profile/${studentId}/resume/view`,
+        "_blank",
+        "noopener"
+    );
+}
+function downloadResume() {
+
+    if (!studentId) {
+        alert("Please login again.");
+        return;
+    }
+
+    window.location.href =
+        `/api/student/profile/${studentId}/resume/download`;
+}
+function loadProfilePhoto() {
+
+    if (!studentId) {
+        return;
+    }
+
+    const avatar = document.getElementById("avatar");
+
+    const img = document.createElement("img");
+
+    img.alt = "Profile Photo";
+
+    img.onload = function() {
+
+        avatar.replaceChildren(img);
+
+        calculateProfileCompletion();
+    };
+
+    img.src =
+        `/api/student/profile/${studentId}/photo/view?t=${Date.now()}`;
+}
+async function uploadPhoto() {
+
+    const fileInput = document.getElementById("photoFile");
+    const message = document.getElementById("photoMessage");
+    const button = document.getElementById("uploadPhotoBtn");
+
+    const file = fileInput.files[0];
+
+    message.style.color = "red";
+
+    if (!studentId) {
+        message.textContent = "Please login again.";
+        return;
+    }
+
+    if (!file) {
+        message.textContent = "Please select a photo.";
+        return;
+    }
+
+    if (!/\.(jpg|jpeg|png)$/i.test(file.name)) {
+        message.textContent =
+            "Only JPG, JPEG and PNG images are allowed.";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        message.textContent =
+            "Photo size must not exceed 5 MB.";
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    button.disabled = true;
+    button.textContent = "Uploading...";
+
+    try {
+
+        const response = await fetch(
+            `/api/student/profile/${studentId}/photo`,
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Photo upload failed."
+            );
+        }
+
+        message.style.color = "green";
+
+        message.textContent =
+            "Profile photo uploaded successfully!";
+
+        fileInput.value = "";
+
+        loadProfilePhoto();
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Upload Photo";
+    }
+}
+//================= EDUCATION FUNCTIONS =================
+
+async function loadEducation() {
+
+    const educationList = document.getElementById("educationList");
+
+    if (!studentId) {
+        educationList.textContent = "Please login again.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/student/education/${studentId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load education details.");
+        }
+
+        const educationRecords = await response.json();
+
+        educationList.replaceChildren();
+
+        if (educationRecords.length === 0) {
+            educationList.textContent = "No education records found.";
+            return;
+        }
+
+        educationRecords.forEach(record => {
+
+            const card = document.createElement("div");
+            card.className = "education-item";
+
+            const title = document.createElement("h4");
+            title.textContent = record.qualification;
+
+            const institute = document.createElement("p");
+            institute.textContent =
+                "Institute: " + record.instituteName;
+
+            const year = document.createElement("p");
+            year.textContent =
+                "Passing Year: " + record.passingYear;
+
+            const percentage = document.createElement("p");
+            percentage.textContent =
+                "Percentage: " + record.percentage + "%";
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-education-btn";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.onclick = function() {
+                deleteEducation(record.id);
+            };
+
+            card.append(
+                title,
+                institute,
+                year,
+                percentage,
+                deleteButton
+            );
+
+            educationList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        educationList.textContent =
+            "Unable to load education details.";
+
+        console.error(error);
+    }
+}
+
+
+async function addEducation() {
+
+    const qualification =
+        document.getElementById("qualification").value;
+
+    const instituteName =
+        document.getElementById("instituteName").value.trim();
+
+    const passingYear =
+        Number(document.getElementById("educationPassingYear").value);
+
+    const percentage =
+        Number(document.getElementById("percentage").value);
+
+    const message =
+        document.getElementById("educationMessage");
+
+    if (!studentId) {
+        message.style.color = "red";
+        message.textContent = "Please login again.";
+        return;
+    }
+
+    if (!qualification || !instituteName ||
+        !passingYear || !Number.isFinite(percentage) ||
+        percentage < 0 || percentage > 100) {
+
+        message.style.color = "red";
+        message.textContent = "Please enter all valid education details.";
+        return;
+    }
+
+    const education = {
+        qualification: qualification,
+        instituteName: instituteName,
+        passingYear: passingYear,
+        percentage: percentage
+    };
+
+    try {
+
+        const response = await fetch(
+            `/api/student/education/${studentId}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(education)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to save education details.");
+        }
+
+        message.style.color = "green";
+        message.textContent =
+            "Education details added successfully!";
+
+        document.getElementById("qualification").value = "";
+        document.getElementById("instituteName").value = "";
+        document.getElementById("educationPassingYear").value = "";
+        document.getElementById("percentage").value = "";
+
+        await loadEducation();
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent = error.message;
+    }
+}
+
+
+async function deleteEducation(id) {
+
+    if (!confirm("Are you sure you want to delete this education record?")) {
+        return;
+    }
+
+    const message =
+        document.getElementById("educationMessage");
+
+    try {
+
+        const response = await fetch(
+            `/api/student/education/${id}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to delete education record.");
+        }
+
+        message.style.color = "green";
+        message.textContent =
+            "Education record deleted successfully!";
+
+        await loadEducation();
+        calculateProfileCompletion();
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent = error.message;
+    }
+}
+//================= SKILLS FUNCTIONS =================
+
+async function loadSkills() {
+
+    const skillsList = document.getElementById("skillsList");
+
+    if (!studentId) {
+        skillsList.textContent = "Please login again.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`/api/student/skills/${studentId}`);
+
+        if (!response.ok) {
+            throw new Error("Unable to load skills.");
+        }
+
+        const skills = await response.json();
+
+        skillsList.replaceChildren();
+
+        if (skills.length === 0) {
+            skillsList.textContent = "No skills added yet.";
+            return;
+        }
+
+        skills.forEach(skill => {
+
+            const card = document.createElement("div");
+            card.className = "skill-item";
+
+            const details = document.createElement("div");
+
+            const title = document.createElement("h4");
+            title.textContent = skill.skillName;
+
+            const level = document.createElement("p");
+            level.textContent = "Proficiency: " + skill.proficiencyLevel;
+
+            details.append(title, level);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-skill-btn";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.onclick = function() {
+                deleteSkill(skill.id);
+            };
+
+            card.append(details, deleteButton);
+
+            skillsList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        skillsList.textContent = "Unable to load skills.";
+        console.error(error);
+
+    }
+}
+
+
+async function addSkill() {
+
+    const skillName = document.getElementById("skillName").value.trim();
+
+    const proficiencyLevel = document.getElementById("proficiencyLevel").value;
+
+    const message = document.getElementById("skillMessage");
+
+    if (!studentId) {
+        message.style.color = "red";
+        message.textContent = "Please login again.";
+        return;
+    }
+
+    if (!skillName || !proficiencyLevel) {
+        message.style.color = "red";
+        message.textContent = "Please enter skill name and proficiency level.";
+        return;
+    }
+
+    const skill = {
+        skillName: skillName,
+        proficiencyLevel: proficiencyLevel
+    };
+
+    try {
+
+        const response = await fetch(`/api/student/skills/${studentId}`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(skill)
+
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to save skill.");
+        }
+
+        message.style.color = "green";
+        message.textContent = "Skill added successfully!";
+
+        document.getElementById("skillName").value = "";
+        document.getElementById("proficiencyLevel").value = "";
+
+        await loadSkills();
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent = error.message;
+
+    }
+
+}
+
+
+async function deleteSkill(id) {
+
+    if (!confirm("Are you sure you want to delete this skill?")) {
+        return;
+    }
+
+    const message = document.getElementById("skillMessage");
+
+    try {
+
+        const response = await fetch(`/api/student/skills/${id}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to delete skill.");
+        }
+
+        message.style.color = "green";
+        message.textContent = "Skill deleted successfully!";
+
+        await loadSkills();
+        calculateProfileCompletion();
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent = error.message;
+
+    }
+
+}
+//================= PROJECTS FUNCTIONS =================
+
+async function loadProjects() {
+
+    const projectsList = document.getElementById("projectsList");
+
+    if (!studentId) {
+        projectsList.textContent = "Please login again.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`/api/student/projects/${studentId}`);
+
+        if (!response.ok) {
+            throw new Error("Unable to load projects.");
+        }
+
+        const projects = await response.json();
+
+        projectsList.replaceChildren();
+
+        if (projects.length === 0) {
+            projectsList.textContent = "No projects added yet.";
+            return;
+        }
+
+        projects.forEach(project => {
+
+            const card = document.createElement("div");
+            card.className = "project-item";
+
+            const title = document.createElement("h4");
+            title.textContent = project.projectTitle;
+
+            const description = document.createElement("p");
+            description.textContent = "Description: " + project.description;
+
+            const technologies = document.createElement("p");
+            technologies.textContent = "Technologies: " + project.technologiesUsed;
+
+            const url = document.createElement("p");
+            url.textContent = "Project URL: " + (project.projectUrl || "Not provided");
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-project-btn";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.onclick = function() {
+                deleteProject(project.id);
+            };
+
+            card.append(title, description, technologies, url, deleteButton);
+
+            projectsList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        projectsList.textContent = "Unable to load projects.";
+        console.error(error);
+
+    }
+}
+
+
+async function addProject() {
+
+    const projectTitle = document.getElementById("projectTitle").value.trim();
+
+    const description = document.getElementById("projectDescription").value.trim();
+
+    const technologiesUsed = document.getElementById("technologiesUsed").value.trim();
+
+    const projectUrl = document.getElementById("projectUrl").value.trim();
+
+    const message = document.getElementById("projectMessage");
+
+    if (!studentId) {
+        message.style.color = "red";
+        message.textContent = "Please login again.";
+        return;
+    }
+
+    if (!projectTitle || !description || !technologiesUsed) {
+        message.style.color = "red";
+        message.textContent = "Please enter project title, description and technologies.";
+        return;
+    }
+
+    const project = {
+        projectTitle,
+        description,
+        technologiesUsed,
+        projectUrl
+    };
+
+    try {
+
+        const response = await fetch(`/api/student/projects/${studentId}`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(project)
+
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to save project.");
+        }
+
+        message.style.color = "green";
+        message.textContent = "Project added successfully!";
+
+        document.getElementById("projectTitle").value = "";
+        document.getElementById("projectDescription").value = "";
+        document.getElementById("technologiesUsed").value = "";
+        document.getElementById("projectUrl").value = "";
+
+        await loadProjects();
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent = error.message;
+
+    }
+
+}
+
+
+async function deleteProject(id) {
+
+    if (!confirm("Are you sure you want to delete this project?")) {
+        return;
+    }
+
+    const message = document.getElementById("projectMessage");
+
+    try {
+
+        const response = await fetch(`/api/student/projects/${id}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to delete project.");
+        }
+
+        message.style.color = "green";
+        message.textContent = "Project deleted successfully!";
+
+        await loadProjects();
+        calculateProfileCompletion();
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent = error.message;
+
+    }
+
+}
+
+async function calculateProfileCompletion() {
+
+    let completed = 0;
+    const total = 6;
+
+    // 1. Personal & Academic Details
+    const personalFields = [
+        "name",
+        "email",
+        "enrollmentNumber",
+        "phone",
+        "department",
+        "passingYear",
+        "cgpa"
+    ];
+
+    const personalComplete = personalFields.every(field =>
+        document.getElementById(field).value.trim() !== ""
+    );
+
+    if (personalComplete) {
+        completed++;
+    }
+
+    // 2. Resume
+    const resumeVisible =
+        document.getElementById("uploadedResume").style.display === "block";
+
+    if (resumeVisible) {
+        completed++;
+    }
+
+    // 3. Profile Photo
+    if (document.querySelector("#avatar img")) {
+        completed++;
+    }
+
+    // 4. Education
+    if (document.querySelector("#educationList .education-item")) {
+        completed++;
+    }
+
+    // 5. Skills
+    if (document.querySelector("#skillsList .skill-item")) {
+        completed++;
+    }
+
+    // 6. Projects
+    if (document.querySelector("#projectsList .project-item")) {
+        completed++;
+    }
+
+    const percentage = Math.round((completed / total) * 100);
+
+    document.getElementById("completionPercentage").textContent =
+        percentage + "%";
+
+    document.getElementById("completionProgressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("completionMessage").textContent =
+        percentage === 100
+            ? "Excellent! Your profile is complete."
+            : `You have completed ${completed} out of ${total} profile sections.`;
+}
+async function initializeProfilePage() {
+
+    await loadProfile();
+
+    loadProfilePhoto();
+
+    await Promise.all([
+        loadResume(),
+        loadEducation(),
+        loadSkills(),
+        loadProjects()
+    ]);
+
+    calculateProfileCompletion();
+}
+
+initializeProfilePage();
+</script>
+
+</body>
+</html>

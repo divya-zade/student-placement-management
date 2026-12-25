@@ -1,0 +1,7 @@
+target/
+.classpath
+.project
+.settings/
+.env
+application-local.properties
+uploads/

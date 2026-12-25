@@ -1,0 +1,1732 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Placement Portal</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: #f4f6fb;
+    font-family: Arial, sans-serif;
+}
+.sidebar {
+    min-height: 100vh;
+    background: #172554;
+    color: white;
+    padding: 25px 18px;
+}
+.sidebar h3 { margin-bottom: 35px; }
+.sidebar a {
+    display: block;
+    color: #dbeafe;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.sidebar a:hover, .sidebar a.active {
+    background: #2563eb;
+    color: white;
+}
+.main-content { padding: 30px; }
+.stat-card {
+    border: none;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+.stat-number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #1d4ed8;
+}
+</style>
+</head>
+
+<body>
+<div class="container-fluid">
+<div class="row">
+
+    <div class="col-md-2 sidebar">
+        <h3>Admin Panel</h3>
+        <a href="#" class="active">Dashboard</a>
+        <a href="#companies">Company Approvals</a>
+        <a href="#students">Student Approvals</a>
+        <a href="#allCompanies">All Companies</a>
+		<a href="#allStudents">All Students</a>
+        <a href="#interviews">Schedule Interviews</a>
+        <a href="#applications">Manage Applications</a>
+        <a href="#placements">Placement Management</a>
+        <a href="#placementHistorySection">Placement History</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+
+    <div class="col-md-10 main-content">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p class="text-muted">Manage placement activities</p>
+            </div>
+            <h6>Welcome, <span id="adminName">Admin</span></h6>
+        </div>
+
+        <div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <h6>Total Companies</h6>
+            <div class="stat-number" id="totalCompanies">0</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <h6>Pending Approvals</h6>
+            <div class="stat-number" id="pendingCompanies">0</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <h6>Approved Companies</h6>
+            <div class="stat-number" id="approvedCompanies">0</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <h6>Total Students</h6>
+            <div class="stat-number" id="totalStudents">0</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+    <div class="card stat-card">
+        <h6>Total Applications</h6>
+        <div class="stat-number" id="totalApplications">0</div>
+    </div>
+</div>
+
+</div>
+
+        <div class="card stat-card" id="companies">
+            <h4 class="mb-3">Company Approval Requests</h4>
+            <p class="text-muted">Company registration requests will appear here.</p>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Company Name</th>
+                            <th>Industry</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="companyTable">
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                Loading companies...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+	
+	<!-- Student Approval Section -->
+<div class="card stat-card mt-4" id="students">
+
+    <h4 class="mb-3">Student Approval Requests</h4>
+
+    <p class="text-muted">
+        Review registered students and approve or reject their requests.
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Enrollment No.</th>
+                    <th>Department</th>
+                    <th>Passing Year</th>
+                    <th>CGPA</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable">
+                <tr>
+                    <td colspan="8" class="text-center">
+                        Loading students...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+	<!-- All Companies Section -->
+<div class="card stat-card mt-4" id="allCompanies">
+
+    <h4 class="mb-3">All Companies</h4>
+
+    <p class="text-muted">
+        View all registered companies.
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Company Name</th>
+                    <th>Industry</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="allCompaniesTable">
+                <tr>
+                    <td colspan="5" class="text-center">
+                        Loading companies...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+
+<!-- All Students Section -->
+<div class="card stat-card mt-4" id="allStudents">
+
+    <h4 class="mb-3">All Students</h4>
+
+    <p class="text-muted">
+        View all registered students.
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Enrollment No.</th>
+                    <th>Department</th>
+                    <th>Passing Year</th>
+                    <th>CGPA</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="allStudentsTable">
+                <tr>
+                    <td colspan="8" class="text-center">
+                        Loading students...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+</div>
+        <!-- Interview Scheduling Section -->
+        <div class="card stat-card mt-4" id="interviews">
+
+            <h4 class="mb-3">Schedule Student Interview</h4>
+            <p class="text-muted">
+                Select a student application and schedule an interview.
+            </p>
+
+            <form id="interviewForm">
+
+                <div class="mb-3">
+                    <label class="form-label">Select Student Application</label>
+                    <select class="form-select" id="applicationId" required>
+                        <option value="">Loading applications...</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Interview Round</label>
+                    <select class="form-select" id="interviewRound" required>
+                        <option value="">Select Round</option>
+                        <option value="Technical Round">Technical Round</option>
+                        <option value="HR Round">HR Round</option>
+                        <option value="Managerial Round">Managerial Round</option>
+                        <option value="Final Round">Final Round</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Interview Date & Time</label>
+                    <input type="datetime-local" class="form-control"
+                           id="interviewDate" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Interview Mode</label>
+                    <select class="form-select" id="interviewMode" required>
+                        <option value="">Select Mode</option>
+                        <option value="ONLINE">Online</option>
+                        <option value="OFFLINE">Offline</option>
+                    </select>
+                </div>
+					<!-- Online Meeting Link -->
+<div class="mb-3" id="meetingLinkGroup" style="display: none;">
+    <label class="form-label">Meeting Link</label>
+    <input type="url"
+           class="form-control"
+           id="meetingLink"
+           placeholder="https://meet.google.com/xxx-xxxx-xxx">
+</div>
+
+<!-- Offline Interview Location -->
+<div class="mb-3" id="interviewLocationGroup" style="display: none;">
+    <label class="form-label">Interview Location</label>
+    <input type="text"
+           class="form-control"
+           id="interviewLocation"
+           placeholder="Enter office address">
+</div>
+                <button type="submit" class="btn btn-primary">
+                    Schedule Interview
+                </button>
+
+            </form>
+
+                        <div id="interviewMessage" class="mt-3"></div>
+
+        </div>
+
+        <!-- Manage Applications Section -->
+        <section id="applications" class="mt-5">
+
+            <h3 class="mb-4">Manage Applications</h3>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Application ID</th>
+                                    <th>Student Name</th>
+                                    <th>Email</th>
+                                    <th>Job Title</th>
+                                    <th>Company</th>
+									<th>Status</th>
+									<th>Admin Remarks</th>
+									<th>Interview Details</th>
+									<th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="applicationsTable">
+                                <tr>
+                                    <td colspan="8" class="text-center">
+                                        Loading applications...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+		<!-- Admin Remarks Form -->
+<div class="card shadow-sm mt-4"
+     id="remarksCard" style="display: none;">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">Admin Remarks</h4>
+
+        <form id="remarksForm">
+
+            <input type="hidden" id="remarksApplicationId">
+
+            <div class="mb-3">
+                <label class="form-label">Enter Remarks</label>
+
+                <textarea class="form-control"
+                          id="adminRemarks"
+                          rows="4"
+                          maxlength="255"
+                          placeholder="Enter admin remarks"
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Remarks
+            </button>
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    onclick="closeRemarksForm()">
+                Cancel
+            </button>
+
+        </form>
+
+        <div id="remarksMessage" class="mt-3"></div>
+
+    </div>
+</div>			
+<!-- Update Interview Form -->
+<div class="card shadow-sm mt-4" id="updateInterviewCard"
+     style="display: none;">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">Update Interview</h4>
+
+        <form id="updateInterviewForm">
+
+            <input type="hidden" id="updateInterviewId">
+
+            <div class="mb-3">
+                <label class="form-label">Interview Status</label>
+                <select class="form-select" id="updateInterviewStatus" required>
+                    <option value="">Select Status</option>
+                    <option value="SCHEDULED">Scheduled</option>
+                    <option value="COMPLETED">Completed</option>
+                    <option value="CANCELLED">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Interview Result</label>
+                <select class="form-select" id="updateInterviewResult" required>
+                    <option value="">Select Result</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="PASSED">Passed</option>
+                    <option value="FAILED">Failed</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Feedback</label>
+                <textarea class="form-control"
+                          id="updateInterviewFeedback"
+                          rows="3"
+                          maxlength="1000"
+                          placeholder="Enter interview feedback"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Changes
+            </button>
+
+        </form>
+
+        <div id="updateInterviewMessage" class="mt-3"></div>
+
+    </div>
+</div>
+					
+ </section>
+ <!-- Placement Management Section -->
+<section id="placements" class="content-section">
+    <div class="container-fluid">
+
+        <h3 class="mb-4">Placement Management</h3>
+
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">Selected Students</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Application ID</th>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>Company</th>
+                                <th>Job Title</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="selectedApplicationsTable">
+                            <tr>
+                                <td colspan="7" class="text-center">
+                                    Loading selected students...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Confirm Placement Form -->
+<div class="card shadow-sm mt-4" id="placementFormCard"
+     style="display: none;">
+
+    <div class="card-header">
+        <h5 class="mb-0">Confirm Student Placement</h5>
+    </div>
+
+    <div class="card-body">
+
+        <form id="placementForm">
+
+            <input type="hidden" id="placementApplicationId">
+
+            <div class="mb-3">
+                <label class="form-label">Designation</label>
+                <input type="text" id="placementDesignation"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Package (LPA)</label>
+                <input type="number" id="placementPackage"
+                       class="form-control" step="0.1"
+                       min="0.1" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Placement Date</label>
+                <input type="date" id="placementDate"
+                       class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Confirm Placement
+            </button>
+
+            <button type="button" class="btn btn-secondary"
+                    onclick="document.getElementById('placementFormCard').style.display='none'">
+                Cancel
+            </button>
+
+        </form>
+
+    </div>
+</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- PLACEMENT HISTORY SECTION -->
+
+<section class="content-section" id="placementHistorySection">
+
+    <h2>Placement History</h2>
+    <p>View all successfully placed students.</p>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Company</th>
+                    <th>Designation</th>
+                    <th>Package (LPA)</th>
+                    <th>Placement Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="placementHistoryTable">
+                <tr>
+                    <td colspan="8">Loading placement history...</td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+</section>
+
+    </div>
+
+</div>
+</div>
+
+<script>
+document.getElementById("adminName").innerText =
+    localStorage.getItem("adminName") || "Admin";
+
+function logout() {
+    localStorage.removeItem("adminName");
+    window.location.href = "admin-login.html";
+}
+async function loadApplicationCount() {
+    try {
+        const response = await fetch("/api/admin/applications/count");
+
+        if (!response.ok) {
+            throw new Error("Unable to load application count");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("totalApplications").innerText =
+            data.totalApplications;
+
+    } catch (error) {
+        console.error("Error loading application count:", error);
+
+        document.getElementById("totalApplications").innerText = "-";
+    }
+}
+async function loadCompanyCounts() {
+
+    try {
+
+        const response = await fetch("/api/admin/companies/counts");
+
+        if (!response.ok) {
+            throw new Error("Unable to load company counts");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("totalCompanies").innerText =
+            data.totalCompanies;
+
+        document.getElementById("pendingCompanies").innerText =
+            data.pendingCompanies;
+
+        document.getElementById("approvedCompanies").innerText =
+            data.approvedCompanies;
+
+    } catch (error) {
+
+        console.error("Error loading company counts:", error);
+    }
+
+    try {
+
+        const response = await fetch("/api/admin/students/count");
+
+        if (!response.ok) {
+            throw new Error("Unable to load student count");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("totalStudents").innerText =
+            data.totalStudents;
+
+    } catch (error) {
+
+        console.error("Error loading student count:", error);
+    }
+}
+async function loadPendingCompanies() {
+    const table = document.getElementById("companyTable");
+
+    try {
+        const response = await fetch("/api/admin/companies/pending");
+
+        if (!response.ok) {
+            throw new Error("Unable to load companies");
+        }
+
+        const companies = await response.json();
+
+        document.getElementById("pendingCompanies").innerText =
+            companies.length;
+        loadCompanyCounts();
+
+        table.innerHTML = "";
+
+        if (companies.length === 0) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No pending company requests.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        companies.forEach(company => {
+            table.innerHTML += `
+                <tr>
+                    <td>${company.companyName}</td>
+                    <td>${company.industry}</td>
+                    <td>${company.location}</td>
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            ${company.status}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-success btn-sm"
+                            onclick="approveCompany(${company.id})">
+                            Approve
+                        </button>
+                        <button class="btn btn-danger btn-sm"
+                            onclick="rejectCompany(${company.id})">
+                            Reject
+                        </button>
+                    </td>
+                </tr>`;
+        });
+
+    } catch (error) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="5" class="text-danger text-center">
+                    Unable to load companies.
+                </td>
+            </tr>`;
+    }
+}
+//Load Pending Students
+async function loadPendingStudents() {
+
+    const table = document.getElementById("studentTable");
+
+    try {
+
+        const response = await fetch("/api/admin/students/pending");
+
+        if (!response.ok) {
+            throw new Error("Unable to load students.");
+        }
+
+        const students = await response.json();
+
+        table.innerHTML = "";
+
+        if (students.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center text-muted">
+                        No pending student requests.
+                    </td>
+                </tr>`;
+
+            return;
+        }
+
+        students.forEach(student => {
+
+            table.innerHTML += `
+                <tr>
+                    <td>${student.name || "-"}</td>
+                    <td>${student.email || "-"}</td>
+                    <td>${student.enrollmentNumber || "-"}</td>
+                    <td>${student.department || "-"}</td>
+                    <td>${student.passingYear || "-"}</td>
+                    <td>${student.cgpa ?? "-"}</td>
+
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            ${student.status}
+                        </span>
+                    </td>
+
+                    <td>
+                        <button class="btn btn-success btn-sm"
+                            onclick="approveStudent(${student.id})">
+                            Approve
+                        </button>
+
+                        <button class="btn btn-danger btn-sm"
+                            onclick="rejectStudent(${student.id})">
+                            Reject
+                        </button>
+                    </td>
+                </tr>`;
+        });
+
+    } catch (error) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-danger text-center">
+                    Unable to load students.
+                </td>
+            </tr>`;
+
+        console.error(error);
+    }
+}
+
+
+// Approve Student
+async function approveStudent(id) {
+
+    if (!confirm("Are you sure you want to approve this student?")) {
+        return;
+    }
+
+    await updateStudentStatus(id, "approve");
+}
+
+
+// Reject Student
+async function rejectStudent(id) {
+
+    if (!confirm("Are you sure you want to reject this student?")) {
+        return;
+    }
+
+    await updateStudentStatus(id, "reject");
+}
+
+
+// Update Student Status
+async function updateStudentStatus(id, action) {
+
+    try {
+
+        const response = await fetch(
+            `/api/admin/students/${id}/${action}`,
+            {
+                method: "PUT"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+
+            alert(result.message || "Unable to update student status.");
+            return;
+        }
+
+        alert(result.message);
+
+        await loadPendingStudents();
+        await loadCompanyCounts();
+        await loadAllStudents();
+
+    } catch (error) {
+
+        alert("Unable to connect to server.");
+        console.error(error);
+    }
+}
+async function approveCompany(id) {
+    if (!confirm("Are you sure you want to approve this company?")) return;
+    await updateCompanyStatus(id, "approve");
+}
+
+async function rejectCompany(id) {
+    if (!confirm("Are you sure you want to reject this company?")) return;
+    await updateCompanyStatus(id, "reject");
+}
+
+async function updateCompanyStatus(id, action) {
+    try {
+        const response = await fetch(
+            `/api/admin/companies/${id}/${action}`,
+            { method: "PUT" }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            alert(result.message || "Something went wrong.");
+            return;
+        }
+
+        alert(result.message);
+        
+        loadPendingCompanies();
+        loadApplicationCount();
+
+    } catch (error) {
+        alert("Unable to connect to server.");
+    }
+}
+
+let interviewDataMap = new Map();
+//Show Meeting Link or Interview Location based on mode
+const interviewMode = document.getElementById("interviewMode");
+
+interviewMode.addEventListener("change", function () {
+
+    const mode = this.value;
+
+    const meetingGroup =
+        document.getElementById("meetingLinkGroup");
+
+    const locationGroup =
+        document.getElementById("interviewLocationGroup");
+
+    const meetingInput =
+        document.getElementById("meetingLink");
+
+    const locationInput =
+        document.getElementById("interviewLocation");
+
+    meetingGroup.style.display =
+        mode === "ONLINE" ? "block" : "none";
+
+    locationGroup.style.display =
+        mode === "OFFLINE" ? "block" : "none";
+
+    meetingInput.required = mode === "ONLINE";
+    locationInput.required = mode === "OFFLINE";
+
+    meetingInput.value = "";
+    locationInput.value = "";
+});
+
+function openInterviewUpdate(interviewId) {
+
+    const interview = interviewDataMap.get(Number(interviewId));
+
+    if (!interview) {
+        alert("Interview details not found.");
+        return;
+    }
+
+    document.getElementById("updateInterviewId").value =
+        interviewId;
+
+    document.getElementById("updateInterviewStatus").value =
+        interview.interviewStatus || "SCHEDULED";
+
+    document.getElementById("updateInterviewResult").value =
+        interview.interviewResult || "PENDING";
+
+    document.getElementById("updateInterviewFeedback").value =
+        interview.feedback || "";
+
+    document.getElementById("updateInterviewMessage").innerText = "";
+
+    const formCard = document.getElementById("updateInterviewCard");
+
+    formCard.style.display = "block";
+
+    formCard.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+document.getElementById("updateInterviewForm")
+.addEventListener("submit", async function(event) {
+
+event.preventDefault();
+
+const interviewId =
+    document.getElementById("updateInterviewId").value;
+
+const requestData = {
+    interviewStatus:
+        document.getElementById("updateInterviewStatus").value,
+
+    interviewResult:
+        document.getElementById("updateInterviewResult").value,
+
+    feedback:
+        document.getElementById("updateInterviewFeedback").value
+};
+
+const message =
+    document.getElementById("updateInterviewMessage");
+
+try {
+    const response = await fetch(
+        `/api/admin/interviews/${interviewId}`,
+        {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(requestData)
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        message.innerText =
+            result.message || "Failed to update interview.";
+        message.className = "text-danger mt-3";
+        return;
+    }
+
+    alert("Interview updated successfully!");
+
+    document.getElementById("updateInterviewCard").style.display = "none";
+    
+    await loadApplications();
+
+} catch (error) {
+    message.innerText = "Something went wrong. Please try again.";
+    message.className = "text-danger mt-3";
+    console.error(error);
+}
+});
+async function loadApplications() {
+
+    const select = document.getElementById("applicationId");
+    const table = document.getElementById("applicationsTable");
+
+    try {
+
+    	const response = await fetch("/api/admin/applications");
+		
+        if (!response.ok) {
+            throw new Error("Unable to load applications.");
+        }
+
+        const applications = await response.json();
+        applicationDataMap.clear();
+
+        applications.forEach(app => {
+            applicationDataMap.set(Number(app.applicationId), app);
+        });
+		
+        interviewDataMap.clear();
+
+        applications.forEach(app => {
+            (app.interviews || []).forEach(interview => {
+                interviewDataMap.set(Number(interview.interviewId), interview);
+            });
+        });
+        select.innerHTML = '<option value="">Select Application</option>';
+        table.innerHTML = "";
+
+        if (applications.length === 0) {
+
+            select.innerHTML +=
+                '<option value="">No applications available</option>';
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="9" class="text-center">
+                        No applications found.
+                    </td>
+                </tr>`;
+
+            return;
+        }
+
+        applications.forEach(app => {
+
+            const option = document.createElement("option");
+
+            option.value = app.applicationId;
+            option.textContent =
+                `${app.studentName} - ${app.jobTitle} (${app.companyName})`;
+
+            select.appendChild(option);
+
+            table.innerHTML += `
+                <tr>
+                    <td>${app.applicationId}</td>
+                    <td>${app.studentName || "-"}</td>
+                    <td>${app.studentEmail || "-"}</td>
+                    <td>${app.jobTitle || "-"}</td>
+                    <td>${app.companyName || "-"}</td>
+
+            	<td>
+                <span class="badge ${
+                    app.applicationStatus === "SELECTED" ? "bg-success" :
+                    app.applicationStatus === "REJECTED" ? "bg-danger" :
+                    app.applicationStatus === "SHORTLISTED" ? "bg-info text-dark" :
+                    "bg-warning text-dark"
+                }">
+                    ${app.applicationStatus}
+                </span>
+            </td>
+
+            <td>
+                ${app.adminRemarks || "No remarks"}
+            </td>
+
+                <td>
+                    ${
+                        app.interviews && app.interviews.length > 0
+                        ? app.interviews.map(interview => `
+                            <div class="border rounded p-2 mb-2">
+                                <strong>${interview.interviewRound}</strong><br>
+                                <small>
+                                    Date: ${new Date(interview.interviewDate).toLocaleString()}
+                                </small><br>
+                                <small>Mode: ${interview.interviewMode}</small><br>
+                                <span class="badge bg-info text-dark">
+                                    ${interview.interviewStatus}
+                                </span>
+                                <button type="button"
+                                    class="btn btn-outline-primary btn-sm mt-2"
+                                    onclick="openInterviewUpdate(${interview.interviewId})">
+                                Update Interview
+                            </button>
+                            </div>
+                        `).join("")
+                        : '<span class="text-muted">Not scheduled</span>'
+                    }
+                </td>
+
+                <td>
+                    <select class="form-select form-select-sm mb-2"
+                            id="status-${app.applicationId}">
+
+                            <option value="">Select Status</option>
+                            <option value="SHORTLISTED">Shortlisted</option>
+                            <option value="REJECTED">Rejected</option>
+                            <option value="SELECTED">Selected</option>
+
+                        </select>
+
+                        <button class="btn btn-primary btn-sm"
+                            onclick="updateApplicationStatus(${app.applicationId})">
+
+                            Update
+
+                        </button>
+                            <button type="button"
+                                class="btn btn-outline-primary btn-sm mt-2"
+                                onclick="openRemarksForm(${app.applicationId})">
+
+                                Add / Update Remarks
+
+                            </button>
+                    </td>
+                </tr>`;
+        });
+
+    } catch (error) {
+
+        select.innerHTML =
+            '<option value="">Unable to load applications</option>';
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="9" class="text-danger text-center">
+                    Unable to load applications.
+                </td>
+            </tr>`;
+
+        console.error(error);
+    }
+}
+async function updateApplicationStatus(applicationId) {
+
+    const statusSelect = document.getElementById(
+        `status-${applicationId}`
+    );
+
+    const status = statusSelect.value;
+
+    if (!status) {
+        alert("Please select an application status.");
+        return;
+    }
+
+    if (!confirm(`Are you sure you want to update status to ${status}?`)) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/admin/applications/${applicationId}/status`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    status: status
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.ok) {
+
+            alert(result.message);
+
+            loadApplications();
+
+        } else {
+
+            alert(result.message || "Unable to update application status.");
+
+        }
+
+    } catch (error) {
+
+        alert("Something went wrong. Please try again.");
+        console.error(error);
+
+    }
+}
+loadApplications();
+document.getElementById("interviewForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("interviewMessage");
+
+    const mode = document.getElementById("interviewMode").value;
+
+    const requestData = {
+        applicationId: Number(document.getElementById("applicationId").value),
+        interviewRound: document.getElementById("interviewRound").value,
+        interviewDate: document.getElementById("interviewDate").value,
+        interviewMode: mode,
+        meetingLink: mode === "ONLINE"
+            ? document.getElementById("meetingLink").value.trim()
+            : null,
+        interviewLocation: mode === "OFFLINE"
+            ? document.getElementById("interviewLocation").value.trim()
+            : null,
+        interviewStatus: "SCHEDULED"
+    };
+
+    try {
+        const response = await fetch("/api/admin/interviews/schedule", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(requestData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            message.style.color = "green";
+            message.textContent = result.message;
+
+            this.reset();
+            
+            loadApplications();
+        } else {
+            message.style.color = "red";
+            message.textContent = result.message || "Unable to schedule interview.";
+        }
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = "Something went wrong. Please try again.";
+    }
+});
+loadPendingCompanies();
+loadApplicationCount();
+loadPendingStudents();
+let applicationDataMap = new Map();
+
+function openRemarksForm(applicationId) {
+
+    const application =
+        applicationDataMap.get(Number(applicationId));
+
+    document.getElementById("remarksApplicationId").value =
+        applicationId;
+
+    document.getElementById("adminRemarks").value =
+        application?.adminRemarks || "";
+
+    document.getElementById("remarksMessage").innerText = "";
+
+    const card = document.getElementById("remarksCard");
+
+    card.style.display = "block";
+
+    card.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closeRemarksForm() {
+
+    document.getElementById("remarksCard").style.display = "none";
+    document.getElementById("remarksForm").reset();
+}
+
+document.getElementById("remarksForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const applicationId =
+        document.getElementById("remarksApplicationId").value;
+
+    const remarks =
+        document.getElementById("adminRemarks").value.trim();
+
+    const message =
+        document.getElementById("remarksMessage");
+
+    if (!remarks) {
+        message.className = "text-danger mt-3";
+        message.innerText = "Please enter admin remarks.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/admin/applications/${applicationId}/remarks`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    adminRemarks: remarks
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.className = "text-danger mt-3";
+            message.innerText =
+                result.message || "Unable to save remarks.";
+            return;
+        }
+
+        alert(result.message);
+
+        closeRemarksForm();
+
+        await loadApplications();
+
+    } catch (error) {
+
+        message.className = "text-danger mt-3";
+        message.innerText = "Unable to connect to server.";
+
+        console.error(error);
+    }
+});
+async function loadAllCompanies() {
+
+    const table = document.getElementById("allCompaniesTable");
+
+    try {
+
+        const response = await fetch("/api/admin/companies");
+
+        if (!response.ok) {
+            throw new Error("Unable to load companies.");
+        }
+
+        const companies = await response.json();
+
+        table.innerHTML = "";
+
+        if (companies.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No companies found.
+                    </td>
+                </tr>`;
+
+            return;
+        }
+
+        companies.forEach(company => {
+
+            const row = table.insertRow();
+
+            const values = [
+                company.id,
+                company.companyName,
+                company.industry,
+                company.location
+            ];
+
+            values.forEach(value => {
+                row.insertCell().textContent = value ?? "-";
+            });
+
+            const statusCell = row.insertCell();
+
+            const badge = document.createElement("span");
+
+            badge.className = "badge " + (
+                company.status === "APPROVED" ? "bg-success" :
+                company.status === "REJECTED" ? "bg-danger" :
+                "bg-warning text-dark"
+            );
+
+            badge.textContent = company.status;
+
+            statusCell.appendChild(badge);
+        });
+
+    } catch (error) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="5" class="text-danger text-center">
+                    Unable to load companies.
+                </td>
+            </tr>`;
+
+        console.error(error);
+    }
+}
+async function loadAllStudents() {
+
+    const table = document.getElementById("allStudentsTable");
+
+    try {
+
+        const response = await fetch("/api/admin/students");
+
+        if (!response.ok) {
+            throw new Error("Unable to load students.");
+        }
+
+        const students = await response.json();
+
+        table.innerHTML = "";
+
+        if (students.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center">
+                        No students found.
+                    </td>
+                </tr>`;
+
+            return;
+        }
+
+        students.forEach(student => {
+
+            const row = table.insertRow();
+
+            const values = [
+                student.id,
+                student.name,
+                student.email,
+                student.enrollmentNumber,
+                student.department,
+                student.passingYear,
+                student.cgpa
+            ];
+
+            values.forEach(value => {
+                row.insertCell().textContent = value ?? "-";
+            });
+
+            const statusCell = row.insertCell();
+
+            const badge = document.createElement("span");
+
+            badge.className = "badge " + (
+                student.status === "APPROVED" ? "bg-success" :
+                student.status === "REJECTED" ? "bg-danger" :
+                "bg-warning text-dark"
+            );
+
+            badge.textContent = student.status;
+
+            statusCell.appendChild(badge);
+        });
+
+    } catch (error) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-danger text-center">
+                    Unable to load students.
+                </td>
+            </tr>`;
+
+        console.error(error);
+    }
+}
+loadAllCompanies();
+loadAllStudents();
+
+//LOAD SELECTED STUDENTS FROM APPLICATIONS
+async function loadSelectedApplications() {
+
+    const table = document.getElementById("selectedApplicationsTable");
+
+    try {
+
+        const response = await fetch("/api/admin/placements/selected");
+
+        if (!response.ok) {
+            throw new Error("Unable to load selected applications.");
+        }
+
+        const applications = await response.json();
+
+        table.innerHTML = "";
+
+        if (applications.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No selected students found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        applications.forEach(app => {
+
+            table.innerHTML += `
+                <tr>
+                    <td>${app.applicationId}</td>
+                    <td>${app.studentName || "-"}</td>
+                    <td>${app.studentEmail || "-"}</td>
+                    <td>${app.companyName || "-"}</td>
+                    <td>${app.jobTitle || "-"}</td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            SELECTED
+                        </span>
+                    </td>
+
+                    <td>
+                        <button class="btn btn-primary btn-sm"
+                            onclick="openPlacementForm(${app.applicationId})">
+                            Confirm Placement
+                        </button>
+                    </td>
+                </tr>
+            `;
+
+        });
+
+    } catch (error) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" class="text-danger text-center">
+                    Unable to load selected students.
+                </td>
+            </tr>
+        `;
+
+        console.error("Selected Students Error:", error);
+    }
+}
+
+//Call function when admin dashboard loads
+loadSelectedApplications();
+
+//OPEN CONFIRM PLACEMENT FORM
+
+function openPlacementForm(applicationId) {
+
+ // Get the placement form card
+ const formCard = document.getElementById("placementFormCard");
+
+ // Get the placement form
+ const form = document.getElementById("placementForm");
+
+ // Show the placement form
+ formCard.style.display = "block";
+
+ // Store selected Application ID in hidden input
+ document.getElementById("placementApplicationId").value = applicationId;
+
+ // Clear previous form values
+ form.reset();
+
+ // Set Application ID again after resetting the form
+ document.getElementById("placementApplicationId").value = applicationId;
+
+ // Scroll page to the placement form
+ formCard.scrollIntoView({
+     behavior: "smooth",
+     block: "start"
+ });
+}
+//SUBMIT PLACEMENT FORM
+
+document.getElementById("placementForm").addEventListener("submit", async function(event) {
+
+ // Prevent page reload after form submission
+ event.preventDefault();
+
+ // Get values entered by admin
+ const applicationId = document.getElementById("placementApplicationId").value;
+ const designation = document.getElementById("placementDesignation").value;
+ const packageAmount = document.getElementById("placementPackage").value;
+ const placementDate = document.getElementById("placementDate").value;
+
+ // Prepare placement data for backend
+ const placementData = {
+     applicationId: Number(applicationId),
+     designation: designation,
+     packageAmount: Number(packageAmount),
+     placementDate: placementDate,
+     placementStatus: "PLACED"
+ };
+
+ try {
+
+     // Send placement details to backend API
+     const response = await fetch("/api/admin/placements", {
+         method: "POST",
+         headers: {
+             "Content-Type": "application/json"
+         },
+         body: JSON.stringify(placementData)
+     });
+
+  // Read backend response as plain text
+     const responseText = await response.text();
+
+     // Try to convert response text into JSON
+     let result = {};
+
+     try {
+         result = responseText ? JSON.parse(responseText) : {};
+     } catch (error) {
+
+         // If response is not JSON, store it as a message
+         result = {
+             message: responseText
+         };
+     }
+
+     // Check whether placement was saved successfully
+     if (!response.ok) {
+         throw new Error(result.message || "Unable to confirm placement.");
+     }
+
+     // Show success message
+     alert("Student placement confirmed successfully!");
+
+     // Hide the placement form
+     document.getElementById("placementFormCard").style.display = "none";
+
+     // Clear form values
+     document.getElementById("placementForm").reset();
+
+  // Refresh both tables
+     await loadSelectedApplications();
+     await loadPlacementHistory();
+ } catch (error) {
+
+     // Show error message
+     alert(error.message);
+
+     // Print error details in browser console
+     console.error("Placement Error:", error);
+ }
+});
+//LOAD PLACEMENT HISTORY
+async function loadPlacementHistory() {
+
+ const table = document.getElementById("placementHistoryTable");
+
+ try {
+
+     const response = await fetch("/api/admin/placements/history");
+
+     if (!response.ok) {
+         throw new Error("Unable to load placement history.");
+     }
+
+     const placements = await response.json();
+
+     table.innerHTML = "";
+
+     if (placements.length === 0) {
+
+         table.innerHTML = `
+             <tr>
+                 <td colspan="8" class="text-center">
+                     No placement history found.
+                 </td>
+             </tr>
+         `;
+
+         return;
+     }
+
+     placements.forEach(placement => {
+
+         const student = placement.application?.student?.user;
+         const job = placement.application?.job;
+
+         const studentName = student?.name || "-";
+         const email = student?.email || "-";
+
+         const companyName =
+             job?.company?.companyName ||
+             job?.externalCompanyName || "-";
+
+         table.innerHTML += `
+             <tr>
+                 <td>${placement.id}</td>
+                 <td>${studentName}</td>
+                 <td>${email}</td>
+                 <td>${companyName}</td>
+                 <td>${placement.designation}</td>
+                 <td>${placement.packageAmount}</td>
+                 <td>${placement.placementDate}</td>
+                 <td>
+                     <span class="badge bg-success">
+                         ${placement.placementStatus}
+                     </span>
+                 </td>
+             </tr>
+         `;
+
+     });
+
+ } catch (error) {
+
+     table.innerHTML = `
+         <tr>
+             <td colspan="8" class="text-danger text-center">
+                 Unable to load placement history.
+             </td>
+         </tr>
+     `;
+
+     console.error("Placement History Error:", error);
+ }
+}
+
+//Load placement history when dashboard opens
+loadPlacementHistory();
+</script>
+
+</body>
+</html>

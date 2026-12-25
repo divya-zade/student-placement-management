@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Registration</h2>
+
+    <form id="registrationForm">
+
+        <input type="text" id="name" placeholder="Full Name" required>
+
+        <input type="email" id="email" placeholder="Email" required>
+
+        <input type="password" id="password" placeholder="Password" required>
+
+        <input type="text" id="enrollmentNumber" placeholder="Enrollment Number" required>
+
+        <input type="text" id="phone" placeholder="Phone Number" required>
+
+        <input type="text" id="department" placeholder="Department" required>
+
+        <input type="number" id="passingYear" placeholder="Passing Year" required>
+
+        <input type="number" id="cgpa" placeholder="CGPA" step="0.01" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+document.getElementById("registrationForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const studentData = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        enrollmentNumber: document.getElementById("enrollmentNumber").value,
+        phone: document.getElementById("phone").value,
+        department: document.getElementById("department").value,
+        passingYear: Number(document.getElementById("passingYear").value),
+        cgpa: Number(document.getElementById("cgpa").value)
+    };
+
+    try {
+        const response = await fetch("/api/student/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(studentData)
+        });
+
+        const result = await response.text();
+
+        document.getElementById("message").innerText = result;
+
+        if (response.ok) {
+            document.getElementById("registrationForm").reset();
+        }
+
+    } catch (error) {
+        document.getElementById("message").innerText =
+            "Error connecting to server!";
+    }
+});
+</script>
+
+</body>
+</html>

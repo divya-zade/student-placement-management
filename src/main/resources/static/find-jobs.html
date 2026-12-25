@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Jobs | Placement Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #18243b;
+}
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    background: #14213d;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 28px 18px;
+    color: white;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 10px 42px;
+}
+
+.brand span {
+    color: #64a5ff;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #91a0bd;
+    margin: 25px 12px 12px;
+    letter-spacing: 1.3px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    color: #c4cde0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #263e66;
+    color: white;
+}
+
+.main {
+    margin-left: 255px;
+    padding: 35px;
+}
+
+.header {
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 26px;
+    margin-bottom: 9px;
+}
+
+.header p {
+    color: #8290a5;
+    font-size: 14px;
+}
+
+.filter-panel {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    border: 1px solid #edf0f5;
+    margin-bottom: 25px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 13px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfe5ef;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    font-size: 13px;
+}
+
+input:focus, select:focus {
+    border-color: #3478d4;
+}
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.results-heading h2 {
+    font-size: 19px;
+}
+
+.results-heading span {
+    color: #8290a5;
+    font-size: 13px;
+}
+
+.job-card {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    border: 1px solid #edf0f5;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(20,40,80,0.03);
+}
+
+.job-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.company {
+    color: #2865b7;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.job-description {
+    color: #65738a;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 13px 0;
+}
+
+.job-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    color: #65738a;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 13px 0;
+}
+
+.tag {
+    background: #edf5ff;
+    color: #2865b7;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.skills {
+    color: #65738a;
+    font-size: 12px;
+    margin: 12px 0;
+}
+
+.apply-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 18px;
+    background: #2865b7;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.apply-btn:hover {
+    background: #1d4f96;
+}
+
+.message {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 12px;
+    color: #8290a5;
+}
+
+@media(max-width: 1000px) {
+    .filters {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 150px;
+        padding: 25px 10px;
+    }
+
+    .brand {
+        font-size: 14px;
+        margin: 0 3px 35px;
+    }
+
+    .menu-title,
+    .nav-text {
+        display: none;
+    }
+
+    .nav-link {
+        justify-content: center;
+    }
+
+    .main {
+        margin-left: 150px;
+        padding: 20px;
+    }
+}
+
+@media(max-width: 500px) {
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">🎓 Placement<span>Portal</span></div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="student-dashboard.html" class="nav-link">
+        ▦ <span class="nav-text">Dashboard</span>
+    </a>
+
+    <a href="#" class="nav-link">
+        👤 <span class="nav-text">My Profile</span>
+    </a>
+
+    <a href="find-jobs.html" class="nav-link active">
+        💼 <span class="nav-text">Find Jobs</span>
+    </a>
+
+    <a href="#" class="nav-link">
+        📄 <span class="nav-text">My Applications</span>
+    </a>
+
+    <a href="#" class="nav-link">
+        📅 <span class="nav-text">Interviews</span>
+    </a>
+
+    <p class="menu-title">ACCOUNT</p>
+
+    <a href="#" class="nav-link">
+        ⚙ <span class="nav-text">Settings</span>
+    </a>
+
+    <a href="#" class="nav-link" onclick="logoutStudent(); return false;">
+    ↪ <span class="nav-text">Logout</span>
+</a>
+
+</aside>
+
+<main class="main">
+
+    <div class="header">
+        <h1>Find Jobs</h1>
+        <p>Explore job opportunities and take the next step in your career.</p>
+    </div>
+
+    <section class="filter-panel">
+
+        <h3 style="font-size:16px; margin-bottom:16px;">
+            Search & Filter Jobs
+        </h3>
+
+        <div class="filters">
+
+            <input type="search" id="searchInput"
+                   placeholder="Search job title, company or skills...">
+
+            <select id="employmentFilter">
+                <option value="">All Employment Types</option>
+                <option value="FULL_TIME">Full Time</option>
+                <option value="PART_TIME">Part Time</option>
+                <option value="INTERNSHIP">Internship</option>
+                <option value="CONTRACT">Contract</option>
+            </select>
+
+            <select id="workModeFilter">
+                <option value="">All Work Modes</option>
+                <option value="WORK_FROM_HOME">Work From Home</option>
+                <option value="WORK_FROM_OFFICE">Work From Office</option>
+                <option value="HYBRID">Hybrid</option>
+            </select>
+
+            <input type="text" id="locationFilter"
+                   placeholder="Filter by location...">
+
+        </div>
+
+    </section>
+
+    <div class="results-heading">
+        <h2>Available Opportunities</h2>
+        <span id="resultCount">Loading jobs...</span>
+    </div>
+
+    <section id="jobContainer">
+        <div class="message">Loading job opportunities...</div>
+    </section>
+
+</main>
+
+<script>
+
+let allJobs = [];
+function logoutStudent() {
+
+    localStorage.removeItem("studentId");
+    localStorage.removeItem("studentName");
+
+    window.location.href = "student-login.html";
+}
+
+async function loadJobs() {
+
+    const container = document.getElementById("jobContainer");
+
+    try {
+
+        const response = await fetch("/api/student/jobs");
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch jobs.");
+        }
+
+        allJobs = await response.json();
+
+        displayJobs(allJobs);
+
+    } catch (error) {
+
+        container.innerHTML =
+            '<div class="message">Unable to load jobs. Please refresh the page.</div>';
+
+        document.getElementById("resultCount").innerText =
+            "Jobs unavailable";
+
+        console.error(error);
+    }
+}
+
+function displayJobs(jobs) {
+
+    const container = document.getElementById("jobContainer");
+
+    container.replaceChildren();
+
+    document.getElementById("resultCount").innerText =
+        jobs.length + " job(s) found";
+
+    if (jobs.length === 0) {
+
+        container.innerHTML =
+            '<div class="message">No matching jobs found. Try changing your filters.</div>';
+
+        return;
+    }
+
+    jobs.forEach(job => {
+
+        const card = document.createElement("article");
+        card.className = "job-card";
+
+        const title = document.createElement("h3");
+        title.textContent = job.jobTitle || "Job Opening";
+
+        const company = document.createElement("p");
+        company.className = "company";
+        company.textContent = job.companyName || "Company";
+
+        const details = document.createElement("div");
+        details.className = "job-details";
+
+        const location = document.createElement("span");
+        location.textContent = "📍 " + (job.location || "Not specified");
+
+        const salary = document.createElement("span");
+        salary.textContent = job.salary != null
+            ? "💰 ₹" + Number(job.salary).toLocaleString("en-IN")
+            : "💰 Salary not specified";
+
+        const deadline = document.createElement("span");
+        deadline.textContent = "📅 Deadline: " +
+            (job.applicationDeadline || "Not specified");
+
+        details.append(location, salary, deadline);
+
+        const tags = document.createElement("div");
+        tags.className = "tags";
+
+        const employment = document.createElement("span");
+        employment.className = "tag";
+        employment.textContent =
+            (job.employmentType || "Not specified").replaceAll("_", " ");
+
+        const mode = document.createElement("span");
+        mode.className = "tag";
+        mode.textContent =
+            (job.workMode || "Not specified").replaceAll("_", " ");
+
+        tags.append(employment, mode);
+
+        const description = document.createElement("p");
+        description.className = "job-description";
+        description.textContent =
+            job.jobDescription || "No description available.";
+
+        const skills = document.createElement("p");
+        skills.className = "skills";
+        skills.textContent =
+            "Required Skills: " + (job.requiredSkills || "Not specified");
+
+        card.append(title, company, details, tags, description, skills);
+
+        if (job.externalApplyUrl) {
+
+            const applyLink = document.createElement("a");
+            applyLink.className = "apply-btn";
+            applyLink.textContent = "Apply Now";
+            applyLink.href = job.externalApplyUrl;
+            applyLink.target = "_blank";
+            applyLink.rel = "noopener noreferrer";
+
+            card.appendChild(applyLink);
+
+
+        } else {
+
+            const applyButton = document.createElement("button");
+            applyButton.className = "apply-btn";
+            applyButton.textContent = "Apply Now";
+            applyButton.type = "button";
+
+            applyButton.addEventListener("click", () => {
+                applyForJob(job.id, applyButton);
+            });
+
+            card.appendChild(applyButton);
+    }
+       		 container.appendChild(card);
+  });
+}
+
+        async function applyForJob(jobId, button) {
+
+            const studentId = localStorage.getItem("studentId");
+
+            if (!studentId) {
+                alert("Please login again to apply for this job.");
+                window.location.href = "student-login.html";
+                return;
+            }
+
+            if (!jobId) {
+                alert("Job information is unavailable. Please refresh the page.");
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Submitting...";
+
+            try {
+
+                const response = await fetch(
+                    `/api/student/apply/${studentId}/${jobId}`,
+                    {
+                        method: "POST"
+                    }
+                );
+
+                const result = await response.json();
+
+                if (response.ok) {
+
+                    button.textContent = "Applied ✓";
+                    button.style.background = "#198754";
+
+                    alert("Application submitted successfully!");
+
+                } else {
+
+                    button.disabled = false;
+                    button.textContent = "Apply Now";
+
+                    alert(result.message || "Unable to submit application.");
+
+                }
+
+            } catch (error) {
+
+                button.disabled = false;
+                button.textContent = "Apply Now";
+
+                alert("Server connection failed. Please try again.");
+
+            }
+        }
+
+
+function filterJobs() {
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const employment = document.getElementById("employmentFilter").value;
+
+    const workMode = document.getElementById("workModeFilter").value;
+
+    const location = document.getElementById("locationFilter")
+        .value.toLowerCase().trim();
+
+    const filtered = allJobs.filter(job => {
+
+        const searchableText = [
+            job.jobTitle,
+            job.companyName,
+            job.requiredSkills,
+            job.jobDescription
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = searchableText.includes(search);
+
+        const matchesEmployment =
+            !employment || job.employmentType === employment;
+
+        const matchesWorkMode =
+            !workMode || job.workMode === workMode;
+
+        const matchesLocation =
+            !location ||
+            (job.location || "").toLowerCase().includes(location);
+
+        return matchesSearch &&
+               matchesEmployment &&
+               matchesWorkMode &&
+               matchesLocation;
+    });
+
+    displayJobs(filtered);
+}
+
+document.getElementById("searchInput")
+    .addEventListener("input", filterJobs);
+
+document.getElementById("employmentFilter")
+    .addEventListener("change", filterJobs);
+
+document.getElementById("workModeFilter")
+    .addEventListener("change", filterJobs);
+
+document.getElementById("locationFilter")
+    .addEventListener("input", filterJobs);
+
+loadJobs();
+
+</script>
+
+</body>
+</html>

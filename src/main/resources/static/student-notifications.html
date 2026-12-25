@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Notifications | Placement Portal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #253047;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.header h2 {
+    margin: 0;
+}
+
+.count {
+    background: #e53935;
+    color: white;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.read-all {
+    background: #2563eb;
+    color: white;
+}
+
+.back {
+    background: #e5e7eb;
+    color: #253047;
+}
+
+.notification {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-left: 4px solid #2563eb;
+}
+
+.notification.unread {
+    background: #eff6ff;
+}
+
+.notification h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.notification p {
+    margin: 0 0 12px;
+    color: #566176;
+    line-height: 1.5;
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.mark-read {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.empty {
+    background: white;
+    text-align: center;
+    padding: 50px 20px;
+    border-radius: 10px;
+}
+
+.error {
+    color: #dc2626;
+    margin: 15px 0;
+}
+
+@media(max-width: 600px) {
+    .container {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+
+    .notification {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>🔔 My Notifications</h2>
+
+        <span class="count" id="unreadCount">
+            0 Unread
+        </span>
+    </div>
+
+    <div class="header">
+        <div class="actions">
+            <button class="read-all" onclick="markAllAsRead()">
+                Mark All as Read
+            </button>
+
+            <button class="back" onclick="goBack()">
+                Back to Dashboard
+            </button>
+        </div>
+    </div>
+
+    <div id="errorMessage" class="error"></div>
+
+    <div id="notificationList">
+        Loading notifications...
+    </div>
+
+</div>
+
+<script>
+
+const studentId = localStorage.getItem("studentId");
+
+const API = "/api/student/notifications";
+
+if (!studentId) {
+    document.getElementById("notificationList").innerHTML =
+        '<div class="empty">Please login to view notifications.</div>';
+} else {
+    loadNotifications();
+}
+
+async function loadNotifications() {
+
+    try {
+        const response = await fetch(
+            `${API}/${studentId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load notifications");
+        }
+
+        const notifications = await response.json();
+
+        displayNotifications(notifications);
+
+        await loadUnreadCount();
+
+    } catch (error) {
+        document.getElementById("errorMessage").textContent =
+            error.message;
+        document.getElementById("notificationList").innerHTML = "";
+    }
+}
+
+function displayNotifications(notifications) {
+
+    const list = document.getElementById("notificationList");
+
+    if (!notifications || notifications.length === 0) {
+        list.innerHTML = `
+            <div class="empty">
+                <h3>🔔 No Notifications</h3>
+                <p>You don't have any notifications yet.</p>
+            </div>
+        `;
+        return;
+    }
+
+    list.innerHTML = notifications.map(item => `
+
+        <div class="notification ${item.read ? '' : 'unread'}">
+
+            <h3>${escapeHTML(item.title)}</h3>
+
+            <p>${escapeHTML(item.message)}</p>
+
+            <div class="meta">
+
+                <span>
+                    ${escapeHTML(item.notificationType)}
+                    · ${formatDate(item.createdAt)}
+                </span>
+
+                ${
+                    item.read
+                    ? '<span>✓ Read</span>'
+                    : `<button class="mark-read"
+                        onclick="markAsRead(${item.id})">
+                        Mark as Read
+                       </button>`
+                }
+
+            </div>
+
+        </div>
+
+    `).join("");
+}
+
+async function loadUnreadCount() {
+
+    try {
+        const response = await fetch(
+            `${API}/${studentId}/count`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load unread count");
+        }
+
+        const count = await response.json();
+
+        document.getElementById("unreadCount").textContent =
+            `${count} Unread`;
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+async function markAsRead(notificationId) {
+
+    try {
+        const response = await fetch(
+            `${API}/${studentId}/${notificationId}/read`,
+            { method: "PUT" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to mark notification as read");
+        }
+
+        await loadNotifications();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function markAllAsRead() {
+
+    try {
+        const response = await fetch(
+            `${API}/${studentId}/read-all`,
+            { method: "PUT" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to mark all as read");
+        }
+
+        await loadNotifications();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+function formatDate(date) {
+    return new Date(date).toLocaleString("en-IN");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function goBack() {
+    window.location.href = "student-dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

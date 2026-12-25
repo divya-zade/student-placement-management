@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Placement Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #101c3d, #244b91, #5278bd);
+    padding: 20px;
+}
+
+.login-container {
+    width: 420px;
+    max-width: 100%;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+}
+
+.icon {
+    width: 65px;
+    height: 65px;
+    background: #e9efff;
+    color: #244b91;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    margin: 0 auto 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #172c5a;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d6dce8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #3267bd;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #244b91, #477bd0);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+#message {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.back-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.back-link a {
+    color: #3267bd;
+    text-decoration: none;
+    font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="icon">🛡️</div>
+
+    <h1>Admin Login</h1>
+
+    <p class="subtitle">
+        Sign in to manage the Placement Portal
+    </p>
+
+    <form id="adminLoginForm">
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter admin email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter admin password" required>
+        </div>
+
+        <button type="submit" id="loginButton">
+            Login as Admin →
+        </button>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <div class="back-link">
+        <a href="login.html">← Back to Student Login</a>
+    </div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("adminLoginForm");
+const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    loginButton.disabled = true;
+    loginButton.innerText = "Please wait...";
+
+    message.style.color = "#244b91";
+    message.innerText = "Checking login details...";
+
+    try {
+
+        const response = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+
+            localStorage.setItem("adminName", result.name);
+
+            message.style.color = "green";
+            message.innerText = result.message;
+
+            window.location.href = "admin-dashboard.html";
+
+        } else {
+
+            message.style.color = "red";
+            message.innerText = result.message ||
+                "Invalid email or password.";
+
+        }
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.innerText =
+            "Unable to connect to server. Please try again.";
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.innerText = "Login as Admin →";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

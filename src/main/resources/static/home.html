@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Placement Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #1e293b;
+}
+
+header {
+    background: #1e3a8a;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h2 {
+    font-size: 23px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.roles {
+    padding: 50px 7%;
+    text-align: center;
+}
+
+.roles h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    padding: 30px 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    color: #1e40af;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: block;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+}
+
+.btn.register {
+    background: #16a34a;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Placement Portal</h2>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="#roles">Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Welcome to Student Placement Portal</h1>
+
+    <p>
+        A centralized platform connecting Students,
+        Companies and Placement Administration.
+        <br>
+        Explore opportunities and manage your placement journey.
+    </p>
+</section>
+
+<section class="roles" id="roles">
+
+    <h2>Access Your Portal</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Student Portal</h3>
+
+            <p>
+                Explore job opportunities, apply for jobs,
+                track applications and view interview details.
+            </p>
+
+            <a href="login.html" class="btn">
+                Student Login
+            </a>
+
+            <a href="register.html" class="btn register">
+                New Student? Register
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Company Portal</h3>
+
+            <p>
+                Register your company, post job openings,
+                manage applications and schedule interviews.
+            </p>
+
+            <a href="company-login.html" class="btn">
+                Company Login
+            </a>
+
+            <a href="company-register.html" class="btn register">
+                Register Company
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Admin Portal</h3>
+
+            <p>
+                Manage students, approve companies,
+                monitor job postings and placement activities.
+            </p>
+
+            <a href="admin-login.html" class="btn">
+                Admin Login
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>Student Placement Management System</p>
+    <p>Connecting Students with Career Opportunities</p>
+</footer>
+
+</body>
+</html>

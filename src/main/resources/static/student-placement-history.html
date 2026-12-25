@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement History</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #333;
+        }
+
+        .header {
+            background: #263b80;
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .page-title {
+            margin-bottom: 8px;
+            color: #263b80;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .placement-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            border-left: 5px solid #28a745;
+        }
+
+        .placement-card h3 {
+            color: #263b80;
+            margin-bottom: 15px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .detail {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .detail strong {
+            display: block;
+            color: #333;
+            margin-top: 6px;
+            font-size: 16px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #d4edda;
+            color: #155724;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .message {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            color: #666;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #263b80;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>🏆 Student Placement History</h2>
+    </div>
+
+    <div class="container">
+
+        <h2 class="page-title">My Placement History</h2>
+        <p class="subtitle">
+            View your placement details and selected company information.
+        </p>
+
+        <div id="placementContainer">
+            <div class="message">Loading placement history...</div>
+        </div>
+
+        <a href="student-dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <script>
+        const studentId = localStorage.getItem("studentId");
+
+        async function loadPlacementHistory() {
+
+            const container = document.getElementById("placementContainer");
+
+            if (!studentId) {
+                container.textContent = "Student login information not found. Please login again.";
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `/api/student/placements/${studentId}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load placement history.");
+                }
+
+                const placements = await response.json();
+
+                container.innerHTML = "";
+
+                if (placements.length === 0) {
+                    container.innerHTML = `
+                        <div class="message">
+                            <h3>No Placement History Found</h3>
+                            <p>You don't have any placement records yet.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                placements.forEach(placement => {
+
+                    const card = document.createElement("div");
+                    card.className = "placement-card";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = placement.designation || "Placement";
+
+                    const details = document.createElement("div");
+                    details.className = "details";
+
+                    function addDetail(label, value) {
+                        const item = document.createElement("div");
+                        item.className = "detail";
+
+                        const labelElement = document.createElement("span");
+                        labelElement.textContent = label;
+
+                        const valueElement = document.createElement("strong");
+                        valueElement.textContent = value ?? "N/A";
+
+                        item.append(labelElement, valueElement);
+                        details.appendChild(item);
+                    }
+
+                    addDetail("Student Name", placement.studentName);
+                    addDetail("Company Name", placement.companyName);
+                    addDetail("Designation", placement.designation);
+                    addDetail(
+                        "Package (LPA)",
+                        placement.packageAmount != null
+                            ? placement.packageAmount + " LPA"
+                            : "N/A"
+                    );
+
+                    addDetail(
+                        "Placement Date",
+                        placement.placementDate
+                            ? new Date(placement.placementDate + "T00:00:00")
+                                .toLocaleDateString("en-IN")
+                            : "N/A"
+                    );
+
+                    const statusItem = document.createElement("div");
+                    statusItem.className = "detail";
+                    statusItem.textContent = "Placement Status";
+
+                    const status = document.createElement("span");
+                    status.className = "status";
+                    status.textContent = placement.placementStatus || "N/A";
+
+                    statusItem.appendChild(document.createElement("br"));
+                    statusItem.appendChild(status);
+
+                    details.appendChild(statusItem);
+
+                    card.append(heading, details);
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                container.textContent = error.message;
+            }
+        }
+
+        loadPlacementHistory();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Applications | Placement Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #18243b;
+}
+
+header {
+    background: #14213d;
+    color: white;
+    padding: 22px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 span {
+    color: #64a5ff;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    background: #2865b7;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.container h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #8290a5;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.application-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    border: 1px solid #edf0f5;
+    margin-bottom: 17px;
+}
+
+.application-card h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.application-card p {
+    color: #8290a5;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #fff5df;
+    color: #b77b14;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.empty {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    color: #8290a5;
+    border-radius: 12px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px;
+    }
+
+    .container {
+        margin-top: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Placement<span>Portal</span></h2>
+    <a href="student-dashboard.html">← Dashboard</a>
+</header>
+
+<main class="container">
+
+    <h1>My Applications</h1>
+
+    <p class="subtitle">
+        Track all your job applications and their current status.
+    </p>
+
+    <div id="applicationList">
+        <p class="empty">Loading your applications...</p>
+    </div>
+
+</main>
+
+
+<script>
+const studentId = localStorage.getItem("studentId");
+const applicationList = document.getElementById("applicationList");
+
+async function loadApplications() {
+
+    if (!studentId) {
+        applicationList.textContent =
+            "Please log in again to view your applications.";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/api/student/applications/${studentId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load applications.");
+        }
+
+        const applications = await response.json();
+
+        applicationList.replaceChildren();
+
+        if (applications.length === 0) {
+            applicationList.textContent =
+                "You have not applied for any jobs yet.";
+            return;
+        }
+
+        applications.forEach(app => {
+
+            const card = document.createElement("article");
+            card.className = "application-card";
+
+            const title = document.createElement("h3");
+            title.textContent = app.jobTitle;
+
+            const company = document.createElement("p");
+            company.textContent = "Company: " + app.companyName;
+
+            const date = document.createElement("p");
+            date.textContent = "Applied: " +
+                (app.appliedAt
+                    ? new Date(app.appliedAt).toLocaleString()
+                    : "Not available");
+
+            const status = document.createElement("p");
+            status.className = "status";
+            status.textContent = "Status: " + app.status;
+
+            card.append(title, company, date, status);
+            applicationList.appendChild(card);
+        });
+
+    } catch (error) {
+        applicationList.textContent =
+            "Unable to load applications. Please try again.";
+        console.error(error);
+    }
+}
+
+loadApplications();
+</script>
+
+</body>
+</html>

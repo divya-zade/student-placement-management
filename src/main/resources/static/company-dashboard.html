@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Dashboard | Placement Portal</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: #f4f6fb;
+    font-family: Arial, sans-serif;
+}
+
+.sidebar {
+    min-height: 100vh;
+    background: #172554;
+    color: white;
+    padding: 25px 18px;
+}
+
+.sidebar h3 {
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    color: #dbeafe;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.main-content {
+    padding: 30px;
+}
+
+.stat-card {
+    border: none;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #1d4ed8;
+}
+
+.form-control, .form-select {
+    padding: 11px;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.post-btn {
+    background: #2563eb;
+    color: white;
+    padding: 11px 30px;
+    border: none;
+    border-radius: 8px;
+}
+
+.post-btn:hover {
+    background: #1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+<div class="row">
+
+    <div class="col-md-2 sidebar">
+        <h3>Company Panel</h3>
+
+        <a href="#" class="active">Dashboard</a>
+        <a href="#postJob">Post New Job</a>
+        <a href="#myJobs">Manage Jobs</a>
+        <a href="#applications">Applications</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+
+    <div class="col-md-10 main-content">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2>Company Dashboard</h2>
+                <p class="text-muted">Manage your recruitment activities</p>
+            </div>
+
+            <h6>Welcome, <span id="companyName">Company</span></h6>
+        </div>
+
+        <!-- Dashboard Statistics -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <div class="card stat-card">
+                    <h6>Total Jobs Posted</h6>
+                    <div class="stat-number" id="totalJobs">0</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card stat-card">
+                    <h6>Total Applications</h6>
+                    <div class="stat-number" id="totalApplications">0</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card stat-card">
+                    <h6>Active Jobs</h6>
+                    <div class="stat-number" id="activeJobs">0</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Post New Job Form -->
+        <div class="card stat-card mb-4" id="postJob">
+
+            <h4>Post New Job</h4>
+            <p class="text-muted">Create a new job opening for students.</p>
+
+            <div id="message" class="mb-3"></div>
+
+            <form id="jobForm">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Job Title *</label>
+                        <input type="text" class="form-control"
+                               id="jobTitle" required
+                               placeholder="Example: Java Developer">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Location *</label>
+                        <input type="text" class="form-control"
+                               id="location" required
+                               placeholder="Example: Pune">
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Job Description *</label>
+                        <textarea class="form-control"
+                                  id="jobDescription" rows="4"
+                                  required
+                                  placeholder="Enter job responsibilities and details"></textarea>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Required Skills *</label>
+                        <input type="text" class="form-control"
+                               id="requiredSkills" required
+                               placeholder="Java, Spring Boot, MySQL">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Salary (Annual, INR)</label>
+                        <input type="number" class="form-control"
+                               id="salary" min="0" step="0.01"
+                               placeholder="Example: 400000">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Employment Type *</label>
+                        <select class="form-select" id="employmentType" required>
+                            <option value="">Select Employment Type</option>
+                            <option value="FULL_TIME">Full Time</option>
+                            <option value="PART_TIME">Part Time</option>
+                            <option value="INTERNSHIP">Internship</option>
+                            <option value="CONTRACT">Contract</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Work Mode *</label>
+                        <select class="form-select" id="workMode" required>
+                            <option value="">Select Work Mode</option>
+                            <option value="WORK_FROM_HOME">Work From Home</option>
+                            <option value="WORK_FROM_OFFICE">Work From Office</option>
+                            <option value="HYBRID">Hybrid</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Minimum CGPA</label>
+                        <input type="number" class="form-control"
+                               id="minimumCgpa" min="0" max="10"
+                               step="0.01" placeholder="Example: 7.0">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Passing Year</label>
+                        <input type="number" class="form-control"
+                               id="passingYear"
+                               min="2000" max="2100"
+                               placeholder="Example: 2026">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Experience Required</label>
+                        <select class="form-select" id="experienced">
+                            <option value="false">Fresher</option>
+                            <option value="true">Experienced</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Relocation Required</label>
+                        <select class="form-select" id="relocationRequired">
+                            <option value="false">No</option>
+                            <option value="true">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Application Deadline</label>
+                        <input type="date" class="form-control"
+                               id="applicationDeadline">
+                    </div>
+
+                </div>
+
+                <button type="submit" class="post-btn" id="submitBtn">
+                    Post Job
+                </button>
+
+            </form>
+        </div>
+
+        <!-- Manage Jobs -->
+        <!-- Manage Jobs -->
+<div class="card stat-card mb-4" id="myJobs">
+
+    <h4>Manage Jobs</h4>
+
+    <p class="text-muted">
+        View and manage all your posted job openings.
+    </p>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Job ID</th>
+                    <th>Job Title</th>
+                    <th>Location</th>
+                    <th>Salary (INR)</th>
+                    <th>Employment Type</th>
+                    <th>Work Mode</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="jobsTable">
+
+                <tr>
+                    <td colspan="9" class="text-center text-muted">
+                        Loading jobs...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Edit Job Modal -->
+<div id="editJobModal" class="card stat-card mb-4" style="display: none;">
+    <h4>Edit Job Details</h4>
+    <p class="text-muted">Update the job information below.</p>
+
+    <input type="hidden" id="editJobId">
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>Job Title</label>
+            <input type="text" id="editJobTitle" class="form-control">
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Location</label>
+            <input type="text" id="editLocation" class="form-control">
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Salary (INR)</label>
+            <input type="number" id="editSalary" class="form-control">
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Application Deadline</label>
+            <input type="date" id="editApplicationDeadline" class="form-control">
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Employment Type</label>
+            <select id="editEmploymentType" class="form-control">
+                <option value="FULL_TIME">Full Time</option>
+                <option value="PART_TIME">Part Time</option>
+                <option value="INTERNSHIP">Internship</option>
+                <option value="CONTRACT">Contract</option>
+            </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Work Mode</label>
+            <select id="editWorkMode" class="form-control">
+                <option value="WORK_FROM_HOME">Work From Home</option>
+                <option value="WORK_FROM_OFFICE">Work From Office</option>
+                <option value="HYBRID">Hybrid</option>
+            </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Minimum CGPA</label>
+            <input type="number" step="0.01" id="editMinimumCgpa" class="form-control">
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Passing Year</label>
+            <input type="number" id="editPassingYear" class="form-control">
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Experience Required</label>
+            <select id="editExperienced" class="form-control">
+                <option value="false">Fresher</option>
+                <option value="true">Experienced</option>
+            </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Relocation Required</label>
+            <select id="editRelocationRequired" class="form-control">
+                <option value="false">No</option>
+                <option value="true">Yes</option>
+            </select>
+        </div>
+
+        <div class="col-12 mb-3">
+            <label>Required Skills</label>
+            <textarea id="editRequiredSkills" class="form-control" rows="2"></textarea>
+        </div>
+
+        <div class="col-12 mb-3">
+            <label>Job Description</label>
+            <textarea id="editJobDescription" class="form-control" rows="4"></textarea>
+        </div>
+    </div>
+
+    <div id="editJobMessage" class="mb-3"></div>
+
+    <button type="button" class="btn btn-primary" onclick="updateCompanyJob()">
+        Save Changes
+    </button>
+
+    <button type="button" class="btn btn-secondary" onclick="document.getElementById('editJobModal').style.display='none'">
+        Cancel
+    </button>
+</div>
+
+
+        <!-- Applications -->
+<div class="card stat-card" id="applications">
+
+    <h4>Manage Student Applications</h4>
+
+    <p class="text-muted">
+        View students who applied for your job openings.
+    </p>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+    <tr>
+        <th>Application ID</th>
+        <th>Student Name</th>
+        <th>Email</th>
+        <th>Job Title</th>
+        <th>Applied Date</th>
+        <th>Status</th>
+		<th>Company Remarks</th>
+		<th>Action</th>
+    </tr>
+</thead>
+            <tbody id="applicationsTable">
+
+                <tr>
+                    <td colspan="8" class="text-center text-muted">
+                        Loading applications...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+    </div>
+</div>
+</div>
+
+<script>
+
+document.getElementById("companyName").innerText =
+    localStorage.getItem("companyName") || "Company";
+
+function logout() {
+    localStorage.removeItem("companyId");
+    localStorage.removeItem("companyName");
+    window.location.href = "company-login.html";
+}
+
+document.getElementById("jobForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const companyId = localStorage.getItem("companyId");
+
+    if (!companyId) {
+        showMessage("Company login information not found. Please login again.", "danger");
+        return;
+    }
+
+    const jobData = {
+        jobTitle: document.getElementById("jobTitle").value.trim(),
+        jobDescription: document.getElementById("jobDescription").value.trim(),
+        requiredSkills: document.getElementById("requiredSkills").value.trim(),
+        minimumCgpa: document.getElementById("minimumCgpa").value
+            ? Number(document.getElementById("minimumCgpa").value) : null,
+        passingYear: document.getElementById("passingYear").value
+            ? Number(document.getElementById("passingYear").value) : null,
+        experienced: document.getElementById("experienced").value === "true",
+        relocationRequired: document.getElementById("relocationRequired").value === "true",
+        location: document.getElementById("location").value.trim(),
+        salary: document.getElementById("salary").value
+            ? Number(document.getElementById("salary").value) : null,
+        applicationDeadline: document.getElementById("applicationDeadline").value || null,
+        employmentType: document.getElementById("employmentType").value,
+        workMode: document.getElementById("workMode").value
+    };
+
+    const submitBtn = document.getElementById("submitBtn");
+    submitBtn.disabled = true;
+    submitBtn.innerText = "Posting...";
+
+    try {
+
+        const response = await fetch(`/api/company/jobs/${companyId}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(jobData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to post job.");
+        }
+
+        showMessage("Job posted successfully!", "success");
+
+        document.getElementById("jobForm").reset();
+
+        document.getElementById("totalJobs").innerText =
+            Number(document.getElementById("totalJobs").innerText) + 1;
+
+        document.getElementById("activeJobs").innerText =
+            Number(document.getElementById("activeJobs").innerText) + 1;
+
+    } catch (error) {
+
+        showMessage(error.message || "Something went wrong. Please try again.", "danger");
+
+    } finally {
+
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Post Job";
+
+    }
+
+});
+
+function showMessage(message, type) {
+    document.getElementById("message").innerHTML =
+        `<div class="alert alert-${type}">${message}</div>`;
+}
+
+
+async function loadCompanyApplications() {
+
+    const companyId = localStorage.getItem("companyId");
+    const table = document.getElementById("applicationsTable");
+
+    if (!companyId) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-danger text-center">
+                    Please login again.
+                </td>
+            </tr>`;
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/company/applications/${companyId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load applications.");
+        }
+
+        const applications = await response.json();
+
+        document.getElementById("totalApplications")
+            .textContent = applications.length;
+
+        table.innerHTML = "";
+
+        if (applications.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center text-muted">
+                        No student applications received yet.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        applications.forEach(app => {
+
+            const status =
+                (app.applicationStatus || "").toUpperCase();
+
+            const row = document.createElement("tr");
+
+            const values = [
+                app.applicationId,
+                app.studentName,
+                app.studentEmail,
+                app.jobTitle,
+                app.appliedAt
+                    ? new Date(app.appliedAt).toLocaleString()
+                    : "-",
+                status,
+                app.companyRemarks
+            ];
+
+            values.forEach(value => {
+
+                const td = document.createElement("td");
+
+                td.textContent = value ?? "-";
+
+                row.appendChild(td);
+            });
+
+            const action = document.createElement("td");
+
+            if (status !== "REJECTED") {
+
+                if (status !== "SHORTLISTED") {
+                    action.innerHTML += `
+                        <button class="btn btn-success btn-sm m-1"
+                            onclick="updateCompanyApplicationStatus(
+                                ${app.applicationId}, 'SHORTLISTED')">
+                            Shortlist
+                        </button>`;
+                }
+
+                if (status !== "SELECTED") {
+                    action.innerHTML += `
+                        <button class="btn btn-primary btn-sm m-1"
+                            onclick="updateCompanyApplicationStatus(
+                                ${app.applicationId}, 'SELECTED')">
+                            Select
+                        </button>`;
+                }
+
+                action.innerHTML += `
+                    <button class="btn btn-danger btn-sm m-1"
+                        onclick="updateCompanyApplicationStatus(
+                            ${app.applicationId}, 'REJECTED')">
+                        Reject
+                    </button>`;
+            }
+
+            row.appendChild(action);
+            table.appendChild(row);
+        });
+
+    } catch (error) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-danger text-center">
+                    Unable to load student applications.
+                </td>
+            </tr>`;
+    }
+}
+
+async function updateCompanyApplicationStatus(
+        applicationId, status) {
+
+    const companyId = localStorage.getItem("companyId");
+
+    if (!companyId) {
+        alert("Please login again.");
+        return;
+    }
+
+    const remarks = prompt(
+        "Enter company remarks (optional):", ""
+    );
+
+    if (remarks === null) {
+        return;
+    }
+
+    if (!confirm(
+        `Are you sure you want to update status to ${status}?`
+    )) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/company/applications/${companyId}/${applicationId}/status`,
+            {
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    status: status,
+                    remarks: remarks.trim()
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "Unable to update application."
+            );
+        }
+
+        alert(result.message);
+
+        await loadCompanyApplications();
+
+    } catch (error) {
+
+        alert(error.message || "Something went wrong.");
+    }
+}
+async function loadCompanyJobs() {
+
+    const companyId = localStorage.getItem("companyId");
+    const table = document.getElementById("jobsTable");
+
+    if (!companyId) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="9" class="text-danger text-center">
+                    Please login again.
+                </td>
+            </tr>`;
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/company/jobs/${companyId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load jobs.");
+        }
+
+        const jobs = await response.json();
+
+        document.getElementById("totalJobs").textContent =
+            jobs.length;
+
+        document.getElementById("activeJobs").textContent =
+            jobs.filter(job => job.jobStatus === "OPEN").length;
+
+        table.innerHTML = "";
+
+        if (jobs.length === 0) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="9" class="text-center text-muted">
+                        No jobs posted yet.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        jobs.forEach(job => {
+
+            table.innerHTML += `
+                <tr>
+                    <td>${job.id}</td>
+                    <td>${job.jobTitle || "-"}</td>
+                    <td>${job.location || "-"}</td>
+                    <td>${job.salary ?? "-"}</td>
+                    <td>${job.employmentType || "-"}</td>
+                    <td>${job.workMode || "-"}</td>
+                    <td>${job.applicationDeadline || "-"}</td>
+            	<td>
+                <span class="badge ${
+                    job.jobStatus === "OPEN"
+                        ? "bg-success"
+                        : "bg-secondary"
+                }">
+                    ${job.jobStatus || "-"}
+                </span>
+            </td>
+
+            <td>
+            <button class="btn btn-sm btn-warning mb-1"
+                    onclick="editCompanyJob(${job.id})">
+                Edit
+            </button>
+
+                ${
+                    job.jobStatus === "OPEN"
+                    ? `<button class="btn btn-sm btn-danger"
+                               onclick="closeCompanyJob(${job.id})">
+                            Close Job
+                       </button>`
+                    : `<button class="btn btn-sm btn-success"
+                               onclick="reopenCompanyJob(${job.id})">
+                            Reopen Job
+                       </button>`
+                }
+        </td>
+                </tr>`;
+        });
+
+    } catch (error) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-danger text-center">
+                    Unable to load company jobs.
+                </td>
+            </tr>`;
+
+        console.error(error);
+    }
+}
+
+loadCompanyJobs();
+async function closeCompanyJob(jobId) {
+
+    const companyId = localStorage.getItem("companyId");
+
+    if (!companyId) {
+        alert("Please login again.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you sure you want to close this job?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/company/jobs/${companyId}/${jobId}/close`,
+            {
+                method: "PUT"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to close job.");
+        }
+
+        alert("Job closed successfully!");
+
+        await loadCompanyJobs();
+
+    } catch (error) {
+
+        alert(error.message || "Something went wrong.");
+    }
+}
+async function reopenCompanyJob(jobId) {
+
+    const companyId = localStorage.getItem("companyId");
+
+    if (!companyId) {
+        alert("Please login again.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you sure you want to reopen this job?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/company/jobs/${companyId}/${jobId}/reopen`,
+            {
+                method: "PUT"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to reopen job.");
+        }
+
+        alert("Job reopened successfully!");
+
+        await loadCompanyJobs();
+
+    } catch (error) {
+
+        alert(error.message || "Something went wrong.");
+    }
+}
+loadCompanyApplications();
+
+async function editCompanyJob(jobId) {
+
+    const companyId = localStorage.getItem("companyId");
+
+    try {
+        const response = await fetch(`/api/company/jobs/${companyId}`);
+
+        if (!response.ok) {
+            alert("Unable to load job details.");
+            return;
+        }
+
+        const jobs = await response.json();
+
+        const job = jobs.find(j => j.id === jobId);
+
+        if (!job) {
+            alert("Job not found.");
+            return;
+        }
+
+        document.getElementById("editJobId").value = job.id;
+        document.getElementById("editJobTitle").value = job.jobTitle || "";
+        document.getElementById("editJobDescription").value = job.jobDescription || "";
+        document.getElementById("editRequiredSkills").value = job.requiredSkills || "";
+        document.getElementById("editMinimumCgpa").value = job.minimumCgpa ?? "";
+        document.getElementById("editPassingYear").value = job.passingYear ?? "";
+        document.getElementById("editExperienced").value = String(job.experienced);
+        document.getElementById("editRelocationRequired").value = String(job.relocationRequired);
+        document.getElementById("editLocation").value = job.location || "";
+        document.getElementById("editSalary").value = job.salary ?? "";
+        document.getElementById("editApplicationDeadline").value = job.applicationDeadline || "";
+        document.getElementById("editEmploymentType").value = job.employmentType || "FULL_TIME";
+        document.getElementById("editWorkMode").value = job.workMode || "WORK_FROM_OFFICE";
+
+        document.getElementById("editJobMessage").innerHTML = "";
+
+        document.getElementById("editJobModal").style.display = "block";
+
+        document.getElementById("editJobModal").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+        alert("Something went wrong while loading job details.");
+    }
+}
+
+async function updateCompanyJob() {
+
+    const companyId = localStorage.getItem("companyId");
+    const jobId = document.getElementById("editJobId").value;
+
+    const jobData = {
+        jobTitle: document.getElementById("editJobTitle").value.trim(),
+        jobDescription: document.getElementById("editJobDescription").value.trim(),
+        requiredSkills: document.getElementById("editRequiredSkills").value.trim(),
+
+        minimumCgpa: document.getElementById("editMinimumCgpa").value
+            ? Number(document.getElementById("editMinimumCgpa").value) : null,
+
+        passingYear: document.getElementById("editPassingYear").value
+            ? Number(document.getElementById("editPassingYear").value) : null,
+
+        experienced: document.getElementById("editExperienced").value === "true",
+        relocationRequired: document.getElementById("editRelocationRequired").value === "true",
+
+        location: document.getElementById("editLocation").value.trim(),
+
+        salary: document.getElementById("editSalary").value
+            ? Number(document.getElementById("editSalary").value) : null,
+
+        applicationDeadline: document.getElementById("editApplicationDeadline").value || null,
+
+        employmentType: document.getElementById("editEmploymentType").value,
+        workMode: document.getElementById("editWorkMode").value
+    };
+
+    const message = document.getElementById("editJobMessage");
+
+    if (!jobData.jobTitle || !jobData.jobDescription ||
+        !jobData.requiredSkills || !jobData.location) {
+
+        message.innerHTML =
+            '<div class="alert alert-danger">Please fill all required fields.</div>';
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/company/jobs/${companyId}/${jobId}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(jobData)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to update job.");
+        }
+
+        alert("Job updated successfully!");
+
+        document.getElementById("editJobModal").style.display = "none";
+
+        await loadCompanyJobs();
+
+    } catch (error) {
+
+        message.innerHTML =
+            `<div class="alert alert-danger">${error.message}</div>`;
+    }
+}
+
+
+
+</script>
+
+</body>
+</html>

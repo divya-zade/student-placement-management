@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Interviews | Placement Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f6fb;
+    color: #263248;
+}
+
+.sidebar {
+    position: fixed;
+    width: 245px;
+    height: 100vh;
+    background: #172554;
+    color: white;
+    padding: 28px 18px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: #dbeafe;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 30px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+}
+
+.avatar {
+    background: #dbeafe;
+    color: #1d4ed8;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.summary-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.summary-card h3 {
+    font-size: 25px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.section h3 {
+    margin-bottom: 22px;
+}
+
+.interview-list {
+    display: grid;
+    gap: 16px;
+}
+
+.interview-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.interview-card h4 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.interview-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.empty {
+    text-align: center;
+    color: #64748b;
+    padding: 35px 15px;
+    font-size: 14px;
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        font-size: 12px;
+    }
+
+    .sidebar a {
+        font-size: 11px;
+        padding: 10px 5px;
+        text-align: center;
+    }
+
+    .main {
+        margin-left: 75px;
+        padding: 20px 15px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">Placement Portal</div>
+
+    <a href="student-dashboard.html">🏠 Dashboard</a>
+    <a href="find-jobs.html">💼 Find Jobs</a>
+    <a href="my-applications.html">📄 My Applications</a>
+    <a href="student-profile.html">👤 My Profile</a>
+    <a href="student-interviews.html" class="active">📅 Interviews</a>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <h2>My Interviews</h2>
+        <div class="avatar" id="studentAvatar"></div>
+    </header>
+
+    <section class="summary">
+
+        <div class="summary-card">
+            <p>Total Interviews</p>
+            <h3 id="totalCount">0</h3>
+        </div>
+
+        <div class="summary-card">
+            <p>Upcoming Interviews</p>
+            <h3 id="upcomingCount">0</h3>
+        </div>
+
+        <div class="summary-card">
+            <p>Completed Interviews</p>
+            <h3 id="completedCount">0</h3>
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h3>Interview Schedule</h3>
+
+        <div class="interview-list" id="interviewList">
+            <div class="empty">Loading interviews...</div>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const studentId = localStorage.getItem("studentId");
+//Get logged-in student name
+const studentName = localStorage.getItem("studentName");
+
+// Generate initials from student name
+const initials = studentName
+    ? studentName.trim().split(/\s+/)
+        .map(word => word[0])
+        .join("")
+        .toUpperCase()
+    : "ST";
+
+// Display initials in avatar
+document.getElementById("studentAvatar").textContent = initials;
+
+const interviewList = document.getElementById("interviewList");
+
+async function loadInterviews() {
+
+    if (!studentId) {
+        interviewList.textContent =
+            "Please log in again to view your interviews.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/student/interviews/${studentId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load interviews.");
+        }
+
+        const interviews = await response.json();
+
+        document.getElementById("totalCount").textContent =
+            interviews.length;
+
+        const upcoming = interviews.filter(interview =>
+            interview.interviewDate &&
+            new Date(interview.interviewDate) > new Date() &&
+            interview.interviewStatus !== "CANCELLED"
+        );
+
+        const completed = interviews.filter(interview =>
+            interview.interviewStatus === "COMPLETED"
+        );
+
+        document.getElementById("upcomingCount").textContent =
+            upcoming.length;
+
+        document.getElementById("completedCount").textContent =
+            completed.length;
+
+        interviewList.replaceChildren();
+
+        if (interviews.length === 0) {
+
+            const empty = document.createElement("div");
+            empty.className = "empty";
+            empty.textContent =
+                "No interviews scheduled yet. Keep applying for jobs!";
+
+            interviewList.appendChild(empty);
+            return;
+        }
+
+        interviews.forEach(interview => {
+
+            const card = document.createElement("article");
+            card.className = "interview-card";
+
+            const title = document.createElement("h4");
+            title.textContent =
+                interview.jobTitle || "Job Title Not Available";
+
+            const company = document.createElement("p");
+            company.textContent =
+                "Company: " + (interview.companyName || "Company");
+
+            const round = document.createElement("p");
+            round.textContent =
+                "Interview Round: " +
+                (interview.interviewRound || "Not specified");
+
+            const date = document.createElement("p");
+            date.textContent =
+                "Date & Time: " +
+                (interview.interviewDate
+                    ? new Date(interview.interviewDate).toLocaleString("en-IN")
+                    : "Not scheduled");
+
+            const mode = document.createElement("p");
+            mode.textContent =
+                "Mode: " + (interview.interviewMode || "Not specified");
+            let meetingOrLocation = null;
+
+            if (interview.interviewMode === "ONLINE" && interview.meetingLink) {
+
+                meetingOrLocation = document.createElement("p");
+                meetingOrLocation.textContent = "Meeting Link: ";
+
+                const link = document.createElement("a");
+                link.href = interview.meetingLink;
+                link.textContent = "Join Interview";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                meetingOrLocation.appendChild(link);
+
+            } else if (interview.interviewMode === "OFFLINE" && interview.interviewLocation) {
+
+                meetingOrLocation = document.createElement("p");
+                meetingOrLocation.textContent =
+                    "Interview Location: " + interview.interviewLocation;
+            }
+
+            const result = document.createElement("p");
+            result.textContent =
+                "Result: " + (interview.interviewResult || "Pending");
+
+            const feedback = document.createElement("p");
+            feedback.textContent =
+                "Feedback: " + (interview.feedback || "No feedback available");
+
+            const status = document.createElement("span");
+            status.className = "status";
+            status.textContent =
+                interview.interviewStatus || "SCHEDULED";
+
+            card.append(
+            	    title,
+            	    company,
+            	    round,
+            	    date,
+            	    mode
+            	);
+
+            	if (meetingOrLocation) {
+            	    card.appendChild(meetingOrLocation);
+            	}
+
+            	card.append(
+            	    result,
+            	    feedback,
+            	    status
+            	);
+
+            interviewList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        interviewList.textContent =
+            "Unable to load interviews. Please try again.";
+
+        console.error(error);
+    }
+}
+
+loadInterviews();
+
+</script>
+
+</body>
+</html>

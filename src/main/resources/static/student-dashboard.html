@@ -1,0 +1,1615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Placement Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #18243b;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    background: #14213d;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 28px 18px;
+    color: white;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 10px 42px;
+}
+
+.brand span {
+    color: #64a5ff;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #91a0bd;
+    margin: 25px 12px 12px;
+    letter-spacing: 1.3px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    color: #c4cde0;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #263e66;
+    color: white;
+}
+
+.nav-link.active {
+    border-left: 3px solid #64a5ff;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 255px;
+    padding: 0 35px 40px;
+}
+
+/* TOPBAR */
+
+.topbar {
+    height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8ecf3;
+    margin-bottom: 30px;
+}
+
+.search {
+    padding: 12px 17px;
+    width: 280px;
+    border: 1px solid #e1e6ef;
+    border-radius: 9px;
+    background: white;
+    outline: none;
+}
+
+/* NOTIFICATION BELL */
+
+.notification-wrapper {
+    position: relative;
+    margin-right: 22px;
+}
+
+.notification-bell {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e1e6ef;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    font-size: 21px;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e53935;
+    color: white;
+    border-radius: 50%;
+    min-width: 19px;
+    height: 19px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+}
+
+.notification-dropdown {
+    display: none;
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 360px;
+    max-width: calc(100vw - 30px);
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    z-index: 1000;
+    color: #18243b;
+}
+
+.notification-dropdown.show {
+    display: block;
+}
+
+.notification-header {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.notification-header h3 {
+    font-size: 15px;
+}
+
+.notification-header button {
+    border: none;
+    background: none;
+    color: #2865b7;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.notification-items {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.notification-item.unread {
+    background: #eff6ff;
+}
+
+.notification-item h4 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.notification-item p {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.notification-item small {
+    display: block;
+    color: #8290a5;
+    margin-top: 8px;
+    font-size: 11px;
+}
+
+.notification-item button {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: #dcfce7;
+    color: #166534;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.notification-footer {
+    padding: 13px;
+    text-align: center;
+}
+
+.notification-footer a {
+    color: #2865b7;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.notification-empty {
+    padding: 30px 15px;
+    text-align: center;
+    color: #8290a5;
+    font-size: 13px;
+}
+
+body.dark-mode .notification-bell {
+    background: #374151;
+    border-color: #4b5563;
+    color: white;
+}
+
+body.dark-mode .notification-dropdown {
+    background: #1f2937;
+    border-color: #374151;
+    color: white;
+}
+
+body.dark-mode .notification-header,
+body.dark-mode .notification-item {
+    border-color: #374151;
+}
+
+body.dark-mode .notification-item.unread {
+    background: #263b57;
+}
+
+body.dark-mode .notification-item p {
+    color: #cbd5e1;
+}
+
+@media(max-width: 500px) {
+    .notification-wrapper {
+        margin-right: 10px;
+    }
+
+    .notification-dropdown {
+        right: -55px;
+        width: 310px;
+    }
+}
+
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #dceaff;
+    color: #245ba8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.profile-info h4 {
+    font-size: 14px;
+}
+
+.profile-info p {
+    font-size: 12px;
+    color: #8290a5;
+    margin-top: 4px;
+}
+
+/* WELCOME */
+
+.welcome {
+    background: linear-gradient(110deg, #1c3768, #326fc1);
+    color: white;
+    padding: 32px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome h1 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #dceaff;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.welcome small {
+    display: inline-block;
+    margin-top: 20px;
+    background: rgba(255,255,255,0.15);
+    padding: 9px 14px;
+    border-radius: 7px;
+}
+
+/* STATISTICS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(20,40,80,0.03);
+}
+
+.stat-icon {
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.stat-card p {
+    color: #8290a5;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin-top: 9px;
+}
+
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #edf0f5;
+}
+
+.panel h2 {
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+/* PROFILE COMPLETION */
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.progress-bar {
+    height: 9px;
+    background: #edf1f7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #3478d4;
+    border-radius: 20px;
+}
+
+.profile-note {
+    color: #8290a5;
+    font-size: 13px;
+    margin-top: 17px;
+    line-height: 1.7;
+}
+
+.primary-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 11px 17px;
+    background: #2865b7;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* JOBS */
+
+.job {
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.job:last-child {
+    border-bottom: none;
+}
+
+.job h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.job p {
+    font-size: 12px;
+    color: #8290a5;
+}
+
+.job span {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 9px;
+    background: #edf5ff;
+    color: #2865b7;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+/* APPLICATION TABLE */
+
+.table-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #edf0f5;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th, td {
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+th {
+    color: #8290a5;
+    font-weight: 600;
+    background: #fafbfd;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #fff5df;
+    color: #b77b14;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.empty {
+    text-align: center;
+    color: #8290a5;
+    padding: 28px;
+}
+/* DASHBOARD APPEARANCE SETTINGS */
+
+/* DARK MODE */
+body.dark-mode {
+    background: #111827;
+    color: #f3f4f6;
+}
+
+body.dark-mode .topbar {
+    border-color: #374151;
+}
+
+body.dark-mode .stat-card,
+body.dark-mode .panel,
+body.dark-mode .table-panel {
+    background: #1f2937;
+    border-color: #374151;
+    color: #f3f4f6;
+}
+
+body.dark-mode .search {
+    background: #374151;
+    color: white;
+    border-color: #4b5563;
+}
+
+body.dark-mode .search::placeholder {
+    color: #cbd5e1;
+}
+
+body.dark-mode .stat-card p,
+body.dark-mode .profile-info p,
+body.dark-mode .profile-note,
+body.dark-mode .job p {
+    color: #cbd5e1;
+}
+
+body.dark-mode th {
+    background: #374151;
+    color: #cbd5e1;
+}
+
+body.dark-mode th,
+body.dark-mode td,
+body.dark-mode .job {
+    border-color: #374151;
+}
+
+body.dark-mode .empty {
+    color: #cbd5e1;
+}
+
+/* FONT SIZE */
+body.font-small .main {
+    font-size: 13px;
+}
+
+body.font-small .main h1,
+body.font-small .main h2,
+body.font-small .main h3,
+body.font-small .main h4,
+body.font-small .main p,
+body.font-small .main a,
+body.font-small .main th,
+body.font-small .main td {
+    font-size: 90%;
+}
+
+body.font-medium .main {
+    font-size: 15px;
+}
+
+body.font-large .main {
+    font-size: 17px;
+}
+
+body.font-large .main h1,
+body.font-large .main h2,
+body.font-large .main h3,
+body.font-large .main h4,
+body.font-large .main p,
+body.font-large .main a,
+body.font-large .main th,
+body.font-large .main td {
+    font-size: 115%;
+}
+
+/* COMPACT LAYOUT */
+body.compact-layout .welcome {
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+body.compact-layout .stats {
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+body.compact-layout .stat-card {
+    padding: 15px;
+}
+
+body.compact-layout .content-grid {
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+body.compact-layout .panel,
+body.compact-layout .table-panel {
+    padding: 16px;
+}
+
+body.compact-layout .job {
+    padding: 10px 0;
+}
+
+body.compact-layout .topbar {
+    margin-bottom: 18px;
+}
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 150px;
+        padding: 25px 10px;
+    }
+
+    .brand {
+        font-size: 15px;
+        margin: 0 5px 35px;
+    }
+
+    .menu-title,
+.nav-text {
+    display: none;
+}
+
+.brand {
+    font-size: 11px;
+    margin: 0 0 35px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+    .nav-link {
+        justify-content: center;
+        padding: 14px 5px;
+        font-size: 18px;
+    }
+
+    .main {
+        margin-left: 150px;
+        padding: 0 18px 30px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search {
+        width: 150px;
+    }
+}
+
+@media(max-width: 500px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .topbar {
+        height: 75px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .welcome {
+        padding: 23px;
+    }
+
+    .welcome h1 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">🎓 Placement<span>Portal</span></div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="student-dashboard.html" class="nav-link active">
+        <span>▦</span><span class="nav-text">Dashboard</span>
+    </a>
+
+    <a href="student-profile.html" class="nav-link">
+    <span>👤</span><span class="nav-text">My Profile</span>
+</a>
+
+    <a href="find-jobs.html" class="nav-link">
+    <span>💼</span><span class="nav-text">Find Jobs</span>
+</a>
+
+    <a href="my-applications.html" class="nav-link">
+    <span>📄</span><span class="nav-text">My Applications</span>
+</a>
+
+    <a href="student-interviews.html" class="nav-link">        
+    <span>📅</span><span class="nav-text">Interviews</span>
+    </a>
+    
+    <a href="student-placement-history.html" class="nav-link">
+    <span>🏆</span>
+    <span class="nav-text">Placement History</span>
+</a>
+
+    <p class="menu-title">ACCOUNT</p>
+
+<a href="student-settings.html" class="nav-link">
+    <span>⚙</span><span class="nav-text">Settings</span>
+</a>
+    <a href="login.html" class="nav-link">
+        <span>↪</span><span class="nav-text">Logout</span>
+    </a>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <input type="search" class="search"
+               placeholder="Search opportunities...">
+		
+<div class="notification-wrapper">
+
+    <button class="notification-bell"
+            id="notificationBell"
+            type="button"
+            onclick="toggleNotifications()"
+            title="Notifications">
+
+        🔔
+
+        <span class="notification-badge"
+              id="notificationBadge"
+              style="display:none;">
+            0
+        </span>
+
+    </button>
+
+    <div class="notification-dropdown"
+         id="notificationDropdown">
+
+        <div class="notification-header">
+
+            <h3>Notifications</h3>
+
+            <button onclick="markAllNotificationsRead()">
+                Mark All as Read
+            </button>
+
+        </div>
+
+        <div class="notification-items"
+             id="dashboardNotificationList">
+
+            <div class="notification-empty">
+                Loading notifications...
+            </div>
+
+        </div>
+
+        <div class="notification-footer">
+            <a href="student-notifications.html">
+                View All Notifications →
+            </a>
+        </div>
+
+    </div>
+
+</div>
+		
+        <div class="profile">
+            <div class="avatar" id="studentInitials">DZ</div>
+            <div class="profile-info">
+               <h4 id="profileStudentName">Student</h4>
+					<p>Student Account</p>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- WELCOME -->
+
+    <section class="welcome">
+       <h1>Welcome Back, <span id="studentName">Student</span>! 👋</h1>
+        <p>
+            Track your placement journey, discover new opportunities
+            and take the next step towards your career.
+        </p>
+        <small>🎯 Your career journey starts here</small>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <div class="section-heading">
+        <h2>Dashboard Overview</h2>
+    </div>
+
+    <section class="stats">
+
+        <div class="stat-card">
+    <div class="stat-icon">👤</div>
+    <p>Profile Completion</p>
+    <h2 id="completionPercentage">0%</h2>
+</div>
+        <div class="stat-card">
+            <div class="stat-icon">💼</div>
+            <p>Available Jobs</p>
+            <h2 id="availableJobsCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+    		<div class="stat-icon">📨</div>
+    		<p>Applications</p>
+    		<h2 id="totalApplicationsCount">0</h2>
+		</div>
+
+       <div class="stat-card">
+    <div class="stat-icon">📅</div>
+    <p>Upcoming Interviews</p>
+    <h2 id="upcomingInterviewsCount">0</h2>
+</div>
+
+    </section>
+
+    <!-- PROFILE AND JOBS -->
+
+<section class="content-grid">
+
+    <!-- MY PROFILE PANEL -->
+    <div class="panel">
+
+        <h2>My Profile</h2>
+
+        <div class="progress-info">
+            <span>Profile Completion</span>
+            <strong id="dashboardCompletionPercentage">0%</strong>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress" id="completionProgressBar"></div>
+        </div>
+
+        <p class="profile-note" id="completionMessage">
+            Complete your academic details, skills and resume
+            to improve your placement opportunities.
+        </p>
+
+        <a href="student-profile.html" class="primary-btn">
+            Complete Profile →
+        </a>
+
+    </div>
+
+    <!-- LATEST JOBS PANEL -->
+    <div class="panel">
+
+        <h2>Latest Job Opportunities</h2>
+
+        <div id="jobList">
+            <p class="empty">Loading job opportunities...</p>
+        </div>
+
+        <a href="find-jobs.html" class="primary-btn">
+            View All Jobs →
+        </a>
+
+    </div>
+
+</section>
+    <!-- APPLICATIONS -->
+
+    <section class="table-panel">
+
+        <h2>Recent Applications</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Job Role</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Admin Remarks</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="recentApplicationsBody">
+  					  <tr>
+      				  <td colspan="6" class="empty">
+         				   Loading applications...
+       				 </td>
+   					 </tr>
+			</tbody>
+
+        </table>
+
+    </section>
+
+</main>
+<script>
+
+const studentName = localStorage.getItem("studentName");
+
+if (studentName) {
+    document.getElementById("studentName").innerText = studentName;
+}
+
+document.getElementById("profileStudentName").innerText =
+    studentName || "Student";
+
+document.getElementById("studentInitials").innerText =
+    studentName
+        ? studentName.trim().split(/\s+/)
+            .map(word => word[0]).join("").toUpperCase()
+        : "S";
+
+
+         // Load student's applications from database
+         async function loadStudentApplications() {
+
+             const studentId = localStorage.getItem("studentId");
+
+             const totalCount =
+                 document.getElementById("totalApplicationsCount");
+
+             const tableBody =
+                 document.getElementById("recentApplicationsBody");
+
+             if (!studentId) {
+                 totalCount.textContent = "0";
+                 tableBody.innerHTML =
+                     '<tr><td colspan="4" class="empty">Please log in again to view applications.</td></tr>';
+                 return;
+             }
+
+             try {
+
+                 const response = await fetch(
+                     `/api/student/applications/${studentId}`
+                 );
+
+                 if (!response.ok) {
+                     throw new Error("Unable to load applications.");
+                 }
+
+                 const applications = await response.json();
+
+                 // Update total application count
+                 totalCount.textContent = applications.length;
+
+                 tableBody.replaceChildren();
+
+                 if (applications.length === 0) {
+                     tableBody.innerHTML =
+                         '<tr><td colspan="4" class="empty">No applications yet. Start exploring jobs!</td></tr>';
+                     return;
+                 }
+
+                 // Show latest 5 applications
+                 applications.slice(-5).reverse().forEach(app => {
+
+                     const row = document.createElement("tr");
+
+                     const companyCell = document.createElement("td");
+                     companyCell.textContent = app.companyName;
+
+                     const jobCell = document.createElement("td");
+                     jobCell.textContent = app.jobTitle;
+
+                     const dateCell = document.createElement("td");
+                     dateCell.textContent = app.appliedAt
+                         ? new Date(app.appliedAt).toLocaleDateString("en-IN")
+                         : "Not available";
+
+                     const statusCell = document.createElement("td");
+
+                     const status = document.createElement("span");
+                     status.className = "status";
+                     status.textContent = app.status;
+
+                     statusCell.appendChild(status);
+                     const remarksCell = document.createElement("td");
+
+                     remarksCell.textContent =
+                         app.adminRemarks || "No remarks yet";
+                     const actionCell = document.createElement("td");
+
+                     if (app.status === "APPLIED" || app.status === "SHORTLISTED") {
+
+                         const withdrawButton = document.createElement("button");
+
+                         withdrawButton.textContent = "Withdraw";
+                         withdrawButton.type = "button";
+                         withdrawButton.style.backgroundColor = "#dc3545";
+                         withdrawButton.style.color = "white";
+                         withdrawButton.style.border = "none";
+                         withdrawButton.style.padding = "7px 12px";
+                         withdrawButton.style.borderRadius = "5px";
+                         withdrawButton.style.cursor = "pointer";
+
+                         withdrawButton.addEventListener("click", async () => {
+
+                             const confirmWithdraw = confirm(
+                                 "Are you sure you want to withdraw this application?"
+                             );
+
+                             if (!confirmWithdraw) return;
+
+                             try {
+                                 const studentId = localStorage.getItem("studentId");
+
+                                 const response = await fetch(
+                                     `/api/student/applications/${studentId}/${app.applicationId}/withdraw`,
+                                     {
+                                         method: "PUT"
+                                     }
+                                 );
+
+                                 const data = await response.json();
+
+                                 if (!response.ok) {
+                                     alert(data.message || "Unable to withdraw application.");
+                                     return;
+                                 }
+
+                                 alert("Application withdrawn successfully!");
+
+                                 loadStudentApplications();
+
+                             } catch (error) {
+                                 alert("Something went wrong. Please try again.");
+                                 console.error(error);
+                             }
+                         });
+
+                         actionCell.appendChild(withdrawButton);
+
+                     } else {
+                         actionCell.textContent = app.status === "WITHDRAWN"
+                             ? "Withdrawn"
+                             : "Not Available";
+                     }
+                     row.append(
+                    		    companyCell,
+                    		    jobCell,
+                    		    dateCell,
+                    		    statusCell,
+                    		    remarksCell,
+                    		    actionCell
+                    		);
+
+                     tableBody.appendChild(row);
+
+                 });
+
+             } catch (error) {
+
+                 tableBody.innerHTML =
+                     '<tr><td colspan="4" class="empty">Unable to load applications.</td></tr>';
+
+                 console.error("Application loading error:", error);
+             }
+         }
+
+         loadStudentApplications();
+
+// Load latest jobs from database
+async function loadLatestJobs() {
+
+    const jobList = document.getElementById("jobList");
+    const availableJobsCount =
+        document.getElementById("availableJobsCount");
+
+    jobList.innerHTML =
+        '<p class="empty">Loading job opportunities...</p>';
+
+    try {
+
+        const response = await fetch("/api/student/jobs");
+
+        if (!response.ok) {
+            throw new Error("Unable to load jobs.");
+        }
+
+        const jobs = await response.json();
+
+        availableJobsCount.innerText = jobs.length;
+
+        jobList.replaceChildren();
+
+        if (jobs.length === 0) {
+            jobList.innerHTML =
+                '<p class="empty">No job opportunities available right now.</p>';
+            return;
+        }
+
+        // Show latest 6 jobs
+        jobs.slice(0, 6).forEach(job => {
+
+            const jobCard = document.createElement("div");
+            jobCard.className = "job";
+
+            const title = document.createElement("h3");
+            title.textContent = job.jobTitle || "Job Opening";
+
+            const company = document.createElement("p");
+            company.textContent = job.companyName || "Company";
+
+            const details = document.createElement("p");
+            details.textContent =
+                `${job.location || "Location not specified"} | ` +
+                `${job.salary != null
+                    ? "₹" + Number(job.salary).toLocaleString("en-IN")
+                    : "Salary not specified"}`;
+
+            const type = document.createElement("span");
+            type.textContent =
+                (job.employmentType || "Job")
+                .replaceAll("_", " ");
+
+            const mode = document.createElement("span");
+            mode.style.marginLeft = "7px";
+            mode.textContent =
+                (job.workMode || "Work mode not specified")
+                .replaceAll("_", " ");
+
+            const deadline = document.createElement("p");
+            deadline.style.marginTop = "9px";
+            deadline.textContent =
+                "Deadline: " +
+                (job.applicationDeadline || "Not specified");
+
+            jobCard.append(
+                title,
+                company,
+                details,
+                type,
+                mode,
+                deadline
+            );
+
+            jobList.appendChild(jobCard);
+
+        });
+
+    } catch (error) {
+
+        jobList.innerHTML =
+            '<p class="empty">Unable to load jobs. Please refresh the page.</p>';
+
+        console.error("Job loading error:", error);
+
+    }
+}
+
+loadLatestJobs();
+//Load student's upcoming interviews
+
+async function loadUpcomingInterviews() {
+
+    const studentId = localStorage.getItem("studentId");
+
+    const countElement =
+        document.getElementById("upcomingInterviewsCount");
+
+    if (!studentId) {
+        countElement.textContent = "0";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/student/interviews/${studentId}/upcoming-count`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load upcoming interviews.");
+        }
+
+        const count = await response.json();
+
+        countElement.textContent = count;
+
+    } catch (error) {
+
+        countElement.textContent = "0";
+
+        console.error("Upcoming interviews error:", error);
+    }
+}
+
+loadUpcomingInterviews();
+
+//APPLY SAVED STUDENT SETTINGS
+
+function applyStudentSettings() {
+
+    const saved = localStorage.getItem("studentSettings");
+
+    if (!saved) {
+        return;
+    }
+
+    const settings = JSON.parse(saved);
+
+    // Apply Theme
+    document.body.classList.toggle(
+        "dark-mode",
+        settings.theme === "DARK"
+    );
+
+    // Apply Font Size
+    document.body.classList.remove(
+        "font-small",
+        "font-medium",
+        "font-large"
+    );
+
+    document.body.classList.add(
+        "font-" + (settings.fontSize || "MEDIUM").toLowerCase()
+    );
+
+    // Apply Dashboard Layout
+    document.body.classList.toggle(
+        "compact-layout",
+        settings.dashboardLayout === "COMPACT"
+    );
+}
+
+// Load saved appearance settings
+// CALCULATE PROFILE COMPLETION
+
+async function calculateProfileCompletion() {
+
+    const studentId = localStorage.getItem("studentId");
+
+    if (!studentId) {
+        return;
+    }
+
+    let completed = 0;
+    const total = 6;
+
+    try {
+
+        // 1. Personal & Academic Details
+        const profileResponse = await fetch(
+            `/api/student/profile/${studentId}`
+        );
+
+        if (!profileResponse.ok) {
+            throw new Error("Unable to load profile.");
+        }
+
+        const profile = await profileResponse.json();
+
+        const personalFields = [
+            "name",
+            "email",
+            "enrollmentNumber",
+            "phone",
+            "department",
+            "passingYear",
+            "cgpa"
+        ];
+
+        const personalComplete = personalFields.every(field =>
+            profile[field] != null &&
+            String(profile[field]).trim() !== ""
+        );
+
+        if (personalComplete) {
+            completed++;
+        }
+
+        // 2. Resume
+        const resumeResponse = await fetch(
+            `/api/student/profile/${studentId}/resume`
+        );
+
+        if (resumeResponse.ok) {
+            completed++;
+        }
+
+        // 3. Profile Photo
+        const photoResponse = await fetch(
+            `/api/student/profile/${studentId}/photo/view`
+        );
+
+        if (photoResponse.ok) {
+            completed++;
+        }
+
+        // 4. Education
+        const educationResponse = await fetch(
+            `/api/student/education/${studentId}`
+        );
+
+        if (educationResponse.ok) {
+            const education = await educationResponse.json();
+
+            if (education.length > 0) {
+                completed++;
+            }
+        }
+
+        // 5. Skills
+        const skillsResponse = await fetch(
+            `/api/student/skills/${studentId}`
+        );
+
+        if (skillsResponse.ok) {
+            const skills = await skillsResponse.json();
+
+            if (skills.length > 0) {
+                completed++;
+            }
+        }
+
+        // 6. Projects
+        const projectsResponse = await fetch(
+            `/api/student/projects/${studentId}`
+        );
+
+        if (projectsResponse.ok) {
+            const projects = await projectsResponse.json();
+
+            if (projects.length > 0) {
+                completed++;
+            }
+        }
+
+        // Calculate Percentage
+        const percentage = Math.round(
+            (completed / total) * 100
+        );
+
+        document.getElementById("completionPercentage").textContent =
+            percentage + "%";
+        
+        document.getElementById("dashboardCompletionPercentage").textContent =
+            percentage + "%";
+
+        document.getElementById("completionProgressBar").style.width =
+            percentage + "%";
+
+        document.getElementById("completionMessage").textContent =
+            percentage === 100
+                ? "Excellent! Your profile is complete."
+                : `You have completed ${completed} out of ${total} profile sections.`;
+
+    } catch (error) {
+
+        console.error("Profile completion error:", error);
+
+    }
+}
+applyStudentSettings();
+calculateProfileCompletion();
+
+//================================
+//STUDENT DASHBOARD NOTIFICATIONS
+//================================
+
+const notificationStudentId =
+ localStorage.getItem("studentId");
+
+const notificationAPI = "/api/student/notifications";
+
+//Toggle Notification Dropdown
+function toggleNotifications() {
+
+ const dropdown =
+     document.getElementById("notificationDropdown");
+
+ dropdown.classList.toggle("show");
+
+ if (dropdown.classList.contains("show")) {
+     loadDashboardNotifications();
+ }
+}
+
+//Load All Notifications
+async function loadDashboardNotifications() {
+
+ if (!notificationStudentId) return;
+
+ const list =
+     document.getElementById("dashboardNotificationList");
+
+ try {
+
+     const response = await fetch(
+         `${notificationAPI}/${notificationStudentId}`
+     );
+
+     if (!response.ok) {
+         throw new Error("Unable to load notifications");
+     }
+
+     const notifications = await response.json();
+
+     list.replaceChildren();
+
+     if (notifications.length === 0) {
+
+         list.innerHTML =
+             '<div class="notification-empty">No notifications yet.</div>';
+
+     } else {
+
+         notifications.forEach(item => {
+
+             const card = document.createElement("div");
+
+             card.className =
+                 "notification-item " +
+                 (item.read ? "" : "unread");
+
+             const title = document.createElement("h4");
+             title.textContent = item.title || "Notification";
+
+             const message = document.createElement("p");
+             message.textContent = item.message || "";
+
+             const date = document.createElement("small");
+             date.textContent =
+                 item.createdAt
+                 ? new Date(item.createdAt).toLocaleString("en-IN")
+                 : "";
+
+             card.append(title, message, date);
+
+             if (!item.read) {
+
+                 const button = document.createElement("button");
+
+                 button.textContent = "Mark as Read";
+
+                 button.addEventListener("click", () => {
+                     markDashboardNotificationRead(item.id);
+                 });
+
+                 card.appendChild(button);
+             }
+
+             list.appendChild(card);
+
+         });
+
+     }
+
+     await loadDashboardUnreadCount();
+
+ } catch (error) {
+
+     list.innerHTML =
+         '<div class="notification-empty">Unable to load notifications.</div>';
+
+     console.error("Notification error:", error);
+
+ }
+}
+
+//Load Unread Count
+async function loadDashboardUnreadCount() {
+
+ if (!notificationStudentId) return;
+
+ try {
+
+     const response = await fetch(
+         `${notificationAPI}/${notificationStudentId}/count`
+     );
+
+     if (!response.ok) {
+         throw new Error("Unable to load unread count");
+     }
+
+     const count = await response.json();
+
+     const badge =
+         document.getElementById("notificationBadge");
+
+     if (count > 0) {
+
+         badge.textContent = count > 99 ? "99+" : count;
+         badge.style.display = "flex";
+
+     } else {
+
+         badge.style.display = "none";
+
+     }
+
+ } catch (error) {
+
+     console.error("Unread count error:", error);
+
+ }
+}
+
+//Mark One Notification as Read
+async function markDashboardNotificationRead(notificationId) {
+
+ try {
+
+     const response = await fetch(
+         `${notificationAPI}/${notificationStudentId}/${notificationId}/read`,
+         {
+             method: "PUT"
+         }
+     );
+
+     if (!response.ok) {
+         throw new Error("Unable to mark notification as read");
+     }
+
+     await loadDashboardNotifications();
+
+ } catch (error) {
+
+     alert(error.message);
+
+ }
+}
+
+//Mark All Notifications as Read
+async function markAllNotificationsRead() {
+
+ try {
+
+     const response = await fetch(
+         `${notificationAPI}/${notificationStudentId}/read-all`,
+         {
+             method: "PUT"
+         }
+     );
+
+     if (!response.ok) {
+         throw new Error("Unable to mark all as read");
+     }
+
+     await loadDashboardNotifications();
+
+ } catch (error) {
+
+     alert(error.message);
+
+ }
+}
+
+//Initial Notification Load
+loadDashboardUnreadCount();
+
+//Refresh unread count every 30 seconds
+setInterval(loadDashboardUnreadCount, 30000);
+
+</script>
+</body>
+</html>
